@@ -51,17 +51,16 @@ void finish_deferred_macroblock() {
     smoketest_macroblock_open = false;
 }
 
-void stage_macroblock_impl(const Macroblock& macroblock, const optional<int> declared_microblocks_in_macroblock) {
-    if (declared_microblocks_in_macroblock && *declared_microblocks_in_macroblock <= 0) {
-        throw runtime_error("ERROR: Staged a macroblock with non-positive microblock count. ("
-            + to_string(*declared_microblocks_in_macroblock) + " microblocks)");
-    }
+}
 
+// The macroblock's microblock count is the number of render_microblock() calls
+// the smoketest observed for it (see TimelinePlan).
+void stage_macroblock(const Macroblock& macroblock) {
     if (is_smoketest()) {
         finish_deferred_macroblock();
         enter_macroblock(staged_macroblock_count++);
         const string macroblock_blurb = macroblock.blurb();
-        begin_macroblock_plan_entry(macroblock_blurb, declared_microblocks_in_macroblock);
+        begin_macroblock_plan_entry(macroblock_blurb);
         smoketest_macroblock_open = true;
         total_microblocks_in_macroblock = remaining_microblocks_in_macroblock = 0;
         macroblock.write_shtooka();
@@ -85,10 +84,7 @@ void stage_macroblock_impl(const Macroblock& macroblock, const optional<int> dec
 
     const string macroblock_blurb = macroblock.blurb();
 
-    const int expected_microblocks_in_macroblock = begin_macroblock_plan_entry(
-        macroblock_blurb,
-        declared_microblocks_in_macroblock
-    );
+    const int expected_microblocks_in_macroblock = begin_macroblock_plan_entry(macroblock_blurb);
     total_microblocks_in_macroblock = remaining_microblocks_in_macroblock = expected_microblocks_in_macroblock;
     cout << "Set remaining microblocks in macroblock to " << to_string(remaining_microblocks_in_macroblock) << endl;
     macroblock.write_shtooka();
@@ -120,15 +116,6 @@ void stage_macroblock_impl(const Macroblock& macroblock, const optional<int> dec
     for(int i = 0; i < expected_microblocks_in_macroblock; i++) {
         get_writer().midi->add_note("microblock", time + i * microblock_length_seconds, 0);
     }
-}
-}
-
-void stage_macroblock(const Macroblock& macroblock) {
-    stage_macroblock_impl(macroblock, nullopt);
-}
-
-void stage_macroblock(const Macroblock& macroblock, const int declared_microblocks_in_macroblock) {
-    stage_macroblock_impl(macroblock, declared_microblocks_in_macroblock);
 }
 
 void finalize_macroblock_sequence() {

@@ -25,7 +25,6 @@ extern int total_microblocks_in_macroblock;
 extern int total_frames_in_macroblock;
 
 void stage_macroblock(const Macroblock& macroblock);
-void stage_macroblock(const Macroblock& macroblock, int declared_microblocks_in_macroblock);
 void finalize_macroblock_sequence();
 
 class Scene {

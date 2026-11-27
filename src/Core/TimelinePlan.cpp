@@ -2,6 +2,7 @@
 
 #include <fstream>
 #include <iostream>
+#include <optional>
 #include <stdexcept>
 
 using namespace std;
@@ -13,7 +14,6 @@ string plan_path;
 size_t next_entry = 0;
 bool recording = false;
 optional<int> open_count;
-optional<int> declared_count;
 string open_blurb;
 
 string entry_description(const size_t index) {
@@ -22,21 +22,15 @@ string entry_description(const size_t index) {
 
 void finish_recording_entry() {
     if (!open_count) return;
-    if (*open_count <= 0 && !declared_count) {
+    if (*open_count <= 0) {
         plan_output.close();
         throw runtime_error("Smoketest found no render_microblock() calls for "
             + entry_description(next_entry) + ": " + open_blurb);
     }
-    if (declared_count && *declared_count != *open_count) {
-        cout << "WARNING: " << entry_description(next_entry) << " declares "
-             << *declared_count << " microblocks, but smoketest observed " << *open_count
-             << ": " << open_blurb << ". The render will use the declared count." << endl;
-    }
-    plan_output << declared_count.value_or(*open_count) << '\n';
+    plan_output << *open_count << '\n';
     if (!plan_output) throw runtime_error("Could not write microblock plan: " + plan_path);
     next_entry++;
     open_count.reset();
-    declared_count.reset();
     open_blurb.clear();
 }
 }
@@ -51,7 +45,6 @@ void initialize_timeline_plan(const string& path, const bool record) {
     plan_path = path;
     next_entry = 0;
     open_count.reset();
-    declared_count.reset();
     open_blurb.clear();
     recording = record;
 
@@ -64,13 +57,12 @@ void initialize_timeline_plan(const string& path, const bool record) {
     }
 }
 
-int begin_macroblock_plan_entry(const string& blurb, const optional<int> declared) {
+int begin_macroblock_plan_entry(const string& blurb) {
     if (recording) {
         finish_recording_entry();
         open_count = 0;
-        declared_count = declared;
         open_blurb = blurb;
-        return declared.value_or(0);
+        return 0;
     }
 
     optional<int> recorded_count;
@@ -87,8 +79,6 @@ int begin_macroblock_plan_entry(const string& blurb, const optional<int> declare
         throw runtime_error("Invalid microblock plan: " + plan_path);
     }
 
-    // A declared count overrides the smoketest, so the render can deliberately differ.
-    if (declared) return *declared;
     if (!recorded_count) {
         plan_input.close();
         throw runtime_error("Microblock plan ended before "

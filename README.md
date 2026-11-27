@@ -132,16 +132,14 @@ yourscene.render_microblock();
 ```
 
 ##### Microblocks
-After a Macroblock has been staged, the project file renders each microblock by calling `yourscene.render_microblock();`. SwapTube counts these calls during smoketesting, so the number of microblocks does not need to be supplied in advance.
-
-The overload `stage_macroblock(block, n)` overrides the count for the full render. SwapTube warns when `n` differs from the number of calls the smoketest observed, and the render uses `n`. Use it when the render should deliberately differ from the smoketest.
+After a Macroblock has been staged, the project file renders each microblock by calling `yourscene.render_microblock();`. SwapTube counts these calls during smoketesting and the full render uses those counts, so the number of microblocks is never supplied by the project.
 
 ### Smoketesting
 In order to ensure that your time control is defined correctly and that the project does not crash before potentially kicking off a multi-hour render, SwapTube has a `smoketest` feature. Every `go.sh` run performs a mandatory smoketest. Unless `-s` is used, the full render begins after it passes.
 
 A smoketest runs the project at 320x180. It counts every call to `render_microblock()` and draws one test frame per microblock. Unless `-s` is used, SwapTube then runs the project a second time at the requested dimensions and uses the recorded counts for the full render.
 
-Project control flow must be repeatable: the smoketest and full render must stage the same macroblocks and call `render_microblock()` the same number of times. Do not base those calls on frame output or data that changes only when frames are rendered. SwapTube stops if the full render does not match the recorded counts, unless the macroblock supplies its own count.
+Project control flow must be repeatable: the smoketest and full render must stage the same macroblocks and call `render_microblock()` the same number of times. Do not base those calls on frame output or data that changes only when frames are rendered. SwapTube stops if the full render does not match the recorded counts.
 
 During smoketesting, SwapTube recognizes the end of a macroblock when the next macroblock is staged or the project ends. Code between a macroblock's final `render_microblock()` call and the next `stage_macroblock()` call must not depend on its end-transition hook having run.
 

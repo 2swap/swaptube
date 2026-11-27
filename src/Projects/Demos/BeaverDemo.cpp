@@ -7,7 +7,7 @@ void bb52_progress() {
     bs.manager.set("max_steps", "<sqrt_max_steps> 3 ^");
     bs.manager.set("center_x", "e <zoom> -1 * ^ {t} sin * 2 * 37900 -");
     bs.manager.set("center_y", "e <zoom> -1 * ^ {t} cos * 7350 +");
-    stage_macroblock(SilenceBlock(50), 1);
+    stage_macroblock(SilenceBlock(50));
     bs.manager.transition(MICRO, "sqrt_max_steps", "7.37");
     bs.manager.transition(MACRO, "zoom", "-3");
     bs.render_microblock();
@@ -18,7 +18,7 @@ void bb52() {
     bs.manager.set("max_steps", "400");
     bs.manager.set("center_x", "e <zoom> -1 * ^ {t} sin * 2 * 1034000 -");
     bs.manager.set("center_y", "e <zoom> -1 * ^ {t} cos * 7500 +");
-    stage_macroblock(SilenceBlock(5), 7);
+    stage_macroblock(SilenceBlock(5));
     bs.manager.transition(MACRO, "zoom", "-3");
     bs.render_microblock();
     bs.export_frame("bb52_1");
@@ -41,7 +41,7 @@ void bb52_norm() {
     bs.manager.set("center_y", "e <zoom> -1 * ^ {t} cos *");
     bs.manager.set("num_states", "2");
     bs.manager.set("zoom", "1");
-    stage_macroblock(SilenceBlock(3), 5);
+    stage_macroblock(SilenceBlock(3));
     bs.manager.transition(MACRO, "zoom", "1");
     bs.render_microblock();
     bs.manager.set("num_states", "3");
@@ -55,22 +55,22 @@ void bb52_norm() {
 void bb42() {
     BeaverGridScene bs(4);
     bs.manager.set("zoom", "-11");
-    stage_macroblock(SilenceBlock(3), 2);
+    stage_macroblock(SilenceBlock(3));
     bs.manager.transition(MICRO, "max_steps", "107");
     bs.render_microblock();
     bs.manager.transition(MICRO, "zoom", "-7");
     bs.render_microblock();
-    stage_macroblock(SilenceBlock(3), 1);
+    stage_macroblock(SilenceBlock(3));
     bs.manager.transition(MICRO, "center_x", "5000");
     bs.render_microblock();
-    stage_macroblock(SilenceBlock(3), 1);
+    stage_macroblock(SilenceBlock(3));
     bs.manager.transition(MICRO, "zoom", "-4");
     bs.render_microblock();
 }
 void bb32() {
     BeaverGridScene bs(3);
     bs.manager.set("zoom", "-7");
-    stage_macroblock(SilenceBlock(3), 2);
+    stage_macroblock(SilenceBlock(3));
     bs.manager.transition(MICRO, "max_steps", "21");
     bs.render_microblock();
     bs.render_microblock();

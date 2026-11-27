@@ -322,7 +322,7 @@ void preintro(CompositeScene& cs) {
         {"color_source_depth", "<zoom> 1.5 * 3.6 +"}
     });
 
-    stage_macroblock(FileBlock("You are looking at the space of all computer programs."), 1);
+    stage_macroblock(FileBlock("You are looking at the space of all computer programs."));
     tnfs->manager.transition(MICRO, "zoom", "0");
     cs.render_microblock();
 
@@ -346,7 +346,7 @@ void preintro(CompositeScene& cs) {
         {"iterations", "0"}
     });
 
-    stage_macroblock(FileBlock("Most of them just loop forever,"), 3);
+    stage_macroblock(FileBlock("Most of them just loop forever,"));
     cs.manager.set("tms.x", "1");
     cs.manager.transition(MICRO, "tms.x", "0.65");
     cs.manager.transition(MICRO, "tnfs.x", "0.3");
@@ -407,7 +407,7 @@ void preintro(CompositeScene& cs) {
         {"zoom", "-1.5 <iterations> 4.5 - 200 / -"},
         {"iterations", "4.5"}
     });
-    stage_macroblock(FileBlock("or bounce from side to side."), 2);
+    stage_macroblock(FileBlock("or bounce from side to side."));
 
     tms->manager.transition(MICRO, "iterations", "50");
     tnfs->manager.set({
@@ -448,7 +448,7 @@ void preintro(CompositeScene& cs) {
         {"zoom", "-1.5 <iterations> 4.5 - 400 / -"},
         {"iterations", "4.5"}
     });
-    stage_macroblock(FileBlock("Some count to infinity, usually in binary."), 2);
+    stage_macroblock(FileBlock("Some count to infinity, usually in binary."));
 
     tms->manager.transition(MICRO, "iterations", "100");
     tnfs->manager.set({
@@ -475,7 +475,7 @@ void preintro(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("But occasionally,"), 1);
+    stage_macroblock(FileBlock("But occasionally,"));
     cs.manager.transition(MICRO, "tms.x", "0.75");
     tms->manager.transition(MICRO, {
         {"iterations", "0"},
@@ -512,7 +512,7 @@ void preintro(CompositeScene& cs) {
         {"zoom", "-1.5 <iterations> 500 / -"},
         {"iterations", "0"}
     });
-    stage_macroblock(FileBlock("you might stumble upon Cryptids, the lovecraftian machines gatekeeping the borders of computation and knowability itself."), 1);
+    stage_macroblock(FileBlock("you might stumble upon Cryptids, the lovecraftian machines gatekeeping the borders of computation and knowability itself."));
 
     tms->manager.transition(MICRO, {
         {"iterations", "600"},
@@ -539,7 +539,7 @@ void preintro(CompositeScene& cs) {
         {"target_z", std::to_string(center.z)}
     });
 
-    stage_macroblock(SilenceBlock(2), 1);
+    stage_macroblock(SilenceBlock(2));
     cs.fade_all_subscenes(MICRO, 0);
     cs.render_microblock();
     cs.remove_all_subscenes();
@@ -563,10 +563,10 @@ void intro(CompositeScene& cs) {
     std::string latex_string = "Beavers";
     shared_ptr<LatexScene> ls = make_shared<LatexScene>(latex_string, 0.6);
 
-    stage_macroblock(FileBlock("But what even is a computer program?"), 1);
+    stage_macroblock(FileBlock("But what even is a computer program?"));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("First, we need to learn how Beavers work."), 3);
+    stage_macroblock(FileBlock("First, we need to learn how Beavers work."));
     cs.add_scene_fade_in(MICRO, ls, "ls");
     cs.render_microblock();
     cs.render_microblock();
@@ -582,7 +582,7 @@ void intro(CompositeScene& cs) {
         {"spacetime_focus_y", "<iterations> 4 min"},
     });
 
-    stage_macroblock(FileBlock("Bella the Beaver lives along an infinite river, divided into sections."), 2);
+    stage_macroblock(FileBlock("Bella the Beaver lives along an infinite river, divided into sections."));
     cs.add_scene_fade_in(MICRO, tms, "tms");
     tms->manager.transition(MICRO, {
         {"dir_icon_scale", "1"},
@@ -590,7 +590,7 @@ void intro(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("She can build and destroy a dam in each section."), 2);
+    stage_macroblock(FileBlock("She can build and destroy a dam in each section."));
     tms->manager.transition(MICRO, {
         {"beav_time", "2.6"},
     });
@@ -600,16 +600,16 @@ void intro(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Here's how Bella settled in when she first found this river."), 1);
+    stage_macroblock(FileBlock("Here's how Bella settled in when she first found this river."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("She built a dam, walked around for a while, built another dam, and then she retired."), 1);
+    stage_macroblock(FileBlock("She built a dam, walked around for a while, built another dam, and then she retired."));
     tms->manager.transition(MICRO, {
         {"beav_time", "13"},
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("To understand what she's doing, let's take a look inside her head."), 3);
+    stage_macroblock(FileBlock("To understand what she's doing, let's take a look inside her head."));
     cs.render_microblock();
     cs.render_microblock();
     tms->manager.transition(MICRO, {
@@ -619,7 +619,7 @@ void intro(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("On any given day, Bella wakes up feeling either Ambitious or Bitter."), 1);
+    stage_macroblock(FileBlock("On any given day, Bella wakes up feeling either Ambitious or Bitter."));
     tms->manager.set({
         {"table_cell_margin", "0"},
     });
@@ -628,49 +628,49 @@ void intro(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Depending on her mood, and whether there's a dam in the section she's in, she decides what she will do today."), 1);
+    stage_macroblock(FileBlock("Depending on her mood, and whether there's a dam in the section she's in, she decides what she will do today."));
     tms->manager.transition(MICRO, {
         {"table_h0", "1"},
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("On the day she arrived, Bella felt Ambitious."), 1);
+    stage_macroblock(FileBlock("On the day she arrived, Bella felt Ambitious."));
     tms->manager.transition(MICRO, {
         {"beav_time", "1"},
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If Bella feels Ambitious and there's no dam, she builds a dam, moves right, and becomes Bitter."), 1);
+    stage_macroblock(FileBlock("If Bella feels Ambitious and there's no dam, she builds a dam, moves right, and becomes Bitter."));
     tms->manager.transition(MICRO, {
         {"beav_time", "3.5"},
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If Bella feels Bitter and there's no dam, she doesn't build a dam, moves left, and becomes Ambitious."), 1);
+    stage_macroblock(FileBlock("If Bella feels Bitter and there's no dam, she doesn't build a dam, moves left, and becomes Ambitious."));
     tms->manager.transition(MICRO, {
         {"beav_time", "6"},
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If Bella's Ambitious and there's a dam, she keeps the dam there, moves left, and stays Ambitious."), 1);
+    stage_macroblock(FileBlock("If Bella's Ambitious and there's a dam, she keeps the dam there, moves left, and stays Ambitious."));
     tms->manager.transition(MICRO, {
         {"beav_time", "8.5"},
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Now Bella is Ambitious and there's no dam again, so she builds one, goes right, and becomes Bitter."), 1);
+    stage_macroblock(FileBlock("Now Bella is Ambitious and there's no dam again, so she builds one, goes right, and becomes Bitter."));
     tms->manager.transition(MICRO, {
         {"beav_time", "11"},
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("And finally, if Bella feels Bitter and there's a dam, she decides she has built enough, and retires."), 1);
+    stage_macroblock(FileBlock("And finally, if Bella feels Bitter and there's a dam, she decides she has built enough, and retires."));
     tms->manager.transition(MICRO, {
         {"beav_time", "13"},
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(3), 1);
+    stage_macroblock(SilenceBlock(3));
     tms->manager.transition(MICRO, {
         {"beav_time", "0"},
     });
@@ -696,13 +696,13 @@ void intro(CompositeScene& cs) {
         {"center_y", "<iterations> <vertical_step> * 0.5 +"},
     });
 
-    stage_macroblock(FileBlock("Meet Bella's friend, Bob. Bob is very similar to Bella, except for one little change."), 1);
+    stage_macroblock(FileBlock("Meet Bella's friend, Bob. Bob is very similar to Bella, except for one little change."));
     tms->manager.transition(MICRO, {
         {"beav_time", "5.75"},
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("When he feels Ambitious and there's a dam, he keeps the dam there and moves left, but he becomes Bitter."), 1);
+    stage_macroblock(FileBlock("When he feels Ambitious and there's a dam, he keeps the dam there and moves left, but he becomes Bitter."));
     parse_tmstring(bob, 2, 2, tm);
     tms->set_tm(tm);
     tms->manager.set("spacetime_focus_y", "<iterations>");
@@ -711,7 +711,7 @@ void intro(CompositeScene& cs) {
     }, false);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Hypothetically, if Bob was Bitter in a section of the river with a dam, he would also retire. But unfortunately, that never happens."), 1);
+    stage_macroblock(FileBlock("Hypothetically, if Bob was Bitter in a section of the river with a dam, he would also retire. But unfortunately, that never happens."));
     double global_t = get_global_state("t");
     tms->manager.transition(MICRO, {
         {"beav_time", "{t} " + std::to_string(global_t-0.00001) + " - 1.5 ^ 8.5 +"},
@@ -719,7 +719,7 @@ void intro(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Bob is a perfectionist. He will never be content with his work."), 1);
+    stage_macroblock(FileBlock("Bob is a perfectionist. He will never be content with his work."));
     cs.render_microblock();
 
 
@@ -729,7 +729,7 @@ void intro(CompositeScene& cs) {
     char equiv_ex1[14] = "1LB0LB_1RB0LB";
     char equiv_ex2[14] = "1LB1R-_1RB0LB";
 
-    stage_macroblock(FileBlock("Can we tell whether a given beaver will retire? Let's try a few more, and let's also keep track of how the river looked in the past."), 4);
+    stage_macroblock(FileBlock("Can we tell whether a given beaver will retire? Let's try a few more, and let's also keep track of how the river looked in the past."));
     double global_t_2 = get_global_state("t");
     tms->manager.transition(MICRO, "beav_time", std::to_string(pow(global_t_2 - global_t, 1.5)) + " 13 +");
     cs.render_microblock();
@@ -779,7 +779,7 @@ void intro(CompositeScene& cs) {
     cs.add_scene(tms2, "tms2");
     tms->manager.set("iterations", "0");
 
-    stage_macroblock(FileBlock("This beaver is a perfectionist too. This one retired immediately."), 2);
+    stage_macroblock(FileBlock("This beaver is a perfectionist too. This one retired immediately."));
     cs.manager.set({
         {"tms.x", "0.5 {macroblock_fraction} 2 * floor + {macroblock_fraction} 2 * {macroblock_fraction} 2 * floor - 5 * 1 min -"},
         {"tms2.x", "1.5 {macroblock_fraction} 2 * floor - {macroblock_fraction} 2 * {macroblock_fraction} 2 * floor - 5 * 1 min -"},
@@ -795,7 +795,7 @@ void intro(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("It would be faster to look at them all side by side."), 1);
+    stage_macroblock(FileBlock("It would be faster to look at them all side by side."));
     cs.manager.set({
         {"tms.x", "0.5"},
         {"tms2.x", "0.5 e <zoom> ^ -"},
@@ -820,7 +820,7 @@ void intro(CompositeScene& cs) {
         {"zoom", "0"},
     });
 
-    stage_macroblock(FileBlock("With two emotions, a beaver has 4 instructions, and each instruction has 9 options for what it can be. That means there are 6561 beavers who are always either Ambitious or Bitter."), 7);
+    stage_macroblock(FileBlock("With two emotions, a beaver has 4 instructions, and each instruction has 9 options for what it can be. That means there are 6561 beavers who are always either Ambitious or Bitter."));
     cs.render_microblock();
     latex_string = "4";
     ls->jump_latex(latex_string);
@@ -838,7 +838,7 @@ void intro(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Let's put their rivers on a grid. I will highlight the beavers who have retired."), 3);
+    stage_macroblock(FileBlock("Let's put their rivers on a grid. I will highlight the beavers who have retired."));
     // TODO: bunch of features for grid scene
     cs.fade_subscene(MICRO, "ls", 0);
     cs.render_microblock();
@@ -847,24 +847,24 @@ void intro(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("After one day, one ninth of the beavers have already retired."), 1);
+    stage_macroblock(FileBlock("After one day, one ninth of the beavers have already retired."));
     gs->manager.set("iterations", "1");
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Day two goes by, even more are eliminated."), 1);
+    stage_macroblock(FileBlock("Day two goes by, even more are eliminated."));
     gs->manager.set("iterations", "2");
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Day three, day four, day five... Do you think all the remaining ones are perfectionists, or is someone secretly working on a masterpiece?"), 1);
+    stage_macroblock(FileBlock("Day three, day four, day five... Do you think all the remaining ones are perfectionists, or is someone secretly working on a masterpiece?"));
     gs->manager.set("log_iters", "0.8");
     gs->manager.set("iterations", "e <log_iters> ^");
     gs->manager.transition(MICRO, "log_iters", "2.5");
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Okay, I'll spoil it. All remaining beavers here are perfectionists."), 1);
+    stage_macroblock(FileBlock("Okay, I'll spoil it. All remaining beavers here are perfectionists."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Looking at this grid, you might notice some patterns, large groups of beavers behaving identically."), 3);
+    stage_macroblock(FileBlock("Looking at this grid, you might notice some patterns, large groups of beavers behaving identically."));
     gs->manager.transition(MICRO, {
         {"zoom", "0.8"},
         {"center_x", "5 6 /"},
@@ -884,7 +884,7 @@ void intro(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("This is because, starting on an empty river, some of their instructions remain unused. If two beavers differ only in instructions they never actually use, then their behavior is exactly the same."), 4);
+    stage_macroblock(FileBlock("This is because, starting on an empty river, some of their instructions remain unused. If two beavers differ only in instructions they never actually use, then their behavior is exactly the same."));
     cs.move_to_back("gs");
     cs.fade_subscene(MICRO, "gs", 0.15);
     cs.fade_subscene(MICRO, "tms", 1);
@@ -933,7 +933,7 @@ void intro(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Researchers consider them to actually be the same beaver, and don't fill in the unused instructions."), 2);
+    stage_macroblock(FileBlock("Researchers consider them to actually be the same beaver, and don't fill in the unused instructions."));
     tms->manager.transition(MICRO, {
         {"w", "1"},
     });
@@ -949,7 +949,7 @@ void intro(CompositeScene& cs) {
     tms->manager.set("show_all_transitions", "0");
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If we account for this, there are far fewer beavers with two emotions - only 297."), 1);
+    stage_macroblock(FileBlock("If we account for this, there are far fewer beavers with two emotions - only 297."));
     // TODO: remove 3 things from gs in this case
     gs->manager.set("zoom", "0");
     gs->manager.transition(MICRO, {
@@ -963,7 +963,7 @@ void intro(CompositeScene& cs) {
     cs.manager.set("tms2.opacity", "0");
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If we also consider beavers that are mirror images of each other to be the same, we can cut that down to 149."), 1);
+    stage_macroblock(FileBlock("If we also consider beavers that are mirror images of each other to be the same, we can cut that down to 149."));
     gs->manager.transition(MICRO, {
         {"grid_w", "15"},
         {"grid_h", "10"},
@@ -971,7 +971,7 @@ void intro(CompositeScene& cs) {
     // remove 4 things from gs in this case
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("And since we only want to know who retires and who doesn't, the beavers with no unused or retiring instructions are all solved too, leaving only 61."), 1);
+    stage_macroblock(FileBlock("And since we only want to know who retires and who doesn't, the beavers with no unused or retiring instructions are all solved too, leaving only 61."));
     gs->manager.transition(MICRO, {
         {"grid_w", "9"},
         {"grid_h", "7"},
@@ -979,14 +979,14 @@ void intro(CompositeScene& cs) {
     // remove 2 things from gs in this case
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("19 of them have already retired, and the remaining 42 are easy enough to go through by hand and see that they are perfectionists, all moving periodically."), 1);
+    stage_macroblock(FileBlock("19 of them have already retired, and the remaining 42 are easy enough to go through by hand and see that they are perfectionists, all moving periodically."));
     gs->manager.transition(MICRO, {
         {"grid_w", "7"},
         {"grid_h", "6"},
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Beavers with 2 emotions and 1 type of dam are a nice example to illustrate what the researchers are trying to do, and how they do it."), 1);
+    stage_macroblock(FileBlock("Beavers with 2 emotions and 1 type of dam are a nice example to illustrate what the researchers are trying to do, and how they do it."));
     cs.fade_subscene(MICRO, "gs", 0);
     // TODO: use affinescene instead
     cs.fade_subscene(MICRO, "ls", 1);
@@ -994,7 +994,7 @@ void intro(CompositeScene& cs) {
     ls->jump_latex(latex_string);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("We were able to reduce the search space from 6561 beavers to only 61, and then all we needed was some automated way to tell when a beaver is a perfectionist, and a little work by hand."), 3);
+    stage_macroblock(FileBlock("We were able to reduce the search space from 6561 beavers to only 61, and then all we needed was some automated way to tell when a beaver is a perfectionist, and a little work by hand."));
     latex_string = "\\text{Solving beavers\n1. Reduce by equivalences (6561\to 61)}";
     //ls->begin_latex_transition(MICRO, latex_string);
     cs.render_microblock();
@@ -1060,7 +1060,7 @@ void higher_domains(CompositeScene& cs) {
     Zooming in, the blocks become stretched out, but we can squish space to account for that.
     */
 
-    stage_macroblock(FileBlock("With 3 emotions, we see new kinds of perfectionists: bouncers and counters."), 1);
+    stage_macroblock(FileBlock("With 3 emotions, we see new kinds of perfectionists: bouncers and counters."));
     parse_tmstring(bouncer, 3, 2, tm);
     tms->set_tm(tm);
     parse_tmstring(counter, 3, 2, tm);
@@ -1099,7 +1099,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("So far, all counters count in binary, but that changes when a fourth emotion is added into the mix:"), 3);
+    stage_macroblock(FileBlock("So far, all counters count in binary, but that changes when a fourth emotion is added into the mix:"));
     cs.manager.transition(MICRO, {
         {"tms.x", "-0.25"},
         {"tms2.x", "0.5"},
@@ -1177,7 +1177,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("This beaver is counting in a number system based on the Fibonacci sequence!"), 4);
+    stage_macroblock(FileBlock("This beaver is counting in a number system based on the Fibonacci sequence!"));
     parse_tmstring(fib, 4, 2, tm);
     tms->set_tm(tm);
     cs.manager.set({
@@ -1276,7 +1276,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("And some beavers even mix the counting with the bouncing, while others build fractals"), 3);
+    stage_macroblock(FileBlock("And some beavers even mix the counting with the bouncing, while others build fractals"));
     parse_tmstring(bouncy_counter, 4, 2, tm);
     tms2->set_tm(tm);
     cs.manager.set({
@@ -1324,7 +1324,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("With 5 emotions, we also get the first shift-overflow counters, who most often count on two sides, but momentarily do something else when one of the counters overflows, usually with a chance to retire."), 4);
+    stage_macroblock(FileBlock("With 5 emotions, we also get the first shift-overflow counters, who most often count on two sides, but momentarily do something else when one of the counters overflows, usually with a chance to retire."));
     cs.fade_subscene(MICRO, "tms", 0);
     cs.fade_subscene(MICRO, "tms2", 0);
     cs.render_microblock();
@@ -1353,7 +1353,7 @@ void higher_domains(CompositeScene& cs) {
     cs.render_microblock();
 
 
-    stage_macroblock(FileBlock("Beaver researchers have designed programs, so-called deciders, that detect if a beaver is a certain kind of perfectionist."), 3);
+    stage_macroblock(FileBlock("Beaver researchers have designed programs, so-called deciders, that detect if a beaver is a certain kind of perfectionist."));
     cs.fade_subscene(MICRO, "tms", 0);
     cs.fade_subscene(MICRO, "tms2", 0);
     cs.render_microblock();
@@ -1398,7 +1398,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("It started with Shen Lin's decider for beavers who move periodically, with which Lin was able to classify all beavers with 3 emotions."), 1);
+    stage_macroblock(FileBlock("It started with Shen Lin's decider for beavers who move periodically, with which Lin was able to classify all beavers with 3 emotions."));
     float year = 1965;
     as->add_point({1,2});
     as->add_text(as->num_points-1, {"\\text{3 emotions solved}"});
@@ -1430,7 +1430,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Then Allen Brady made deciders for bouncers and counters, and this was enough to get through the remaining 4-emotion beavers by hand."), 1);
+    stage_macroblock(FileBlock("Then Allen Brady made deciders for bouncers and counters, and this was enough to get through the remaining 4-emotion beavers by hand."));
     // ~550000 TNF, 5820 post-(Lin deciders (TC & backwards)), 218 post-(Brady deciders (bouncers & counters)), 0 post-hand
     year = 1983;
     as->add_point({1,2});
@@ -1465,14 +1465,14 @@ void higher_domains(CompositeScene& cs) {
 
     // TODO: some ad hoc visualization for this probably
     // actually a good example to show would be "to the right of the beaver, there's a contiguous block of dams followed by only water" or something
-    stage_macroblock(FileBlock("But deciders don't have to detect what the beaver actually does."), 1);
+    stage_macroblock(FileBlock("But deciders don't have to detect what the beaver actually does."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Sometimes they only prove that the beaver always preserves some pattern, but any hypothetical situation where the beaver is retired could be traced back to a time when that pattern wasn't present, which is impossible."), 1);
+    stage_macroblock(FileBlock("Sometimes they only prove that the beaver always preserves some pattern, but any hypothetical situation where the beaver is retired could be traced back to a time when that pattern wasn't present, which is impossible."));
     cs.render_microblock();
 
     // back to timeline
-    stage_macroblock(FileBlock("After adding a few such deciders to their toolkit, researchers solved most beavers with 5 emotions, bringing their number down from 16 *trillion* to less than a hundred."), 1);
+    stage_macroblock(FileBlock("After adding a few such deciders to their toolkit, researchers solved most beavers with 5 emotions, bringing their number down from 16 *trillion* to less than a hundred."));
     year = 2003;
     as->add_point({1,2});
     as->add_text(as->num_points-1, {std::to_string((int)(year))});
@@ -1524,10 +1524,10 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Then they reduced it by hand to 2, and after months of work, 0."), 1);
+    stage_macroblock(FileBlock("Then they reduced it by hand to 2, and after months of work, 0."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("In July 2024, four decades after researchers solved the 4-emotion beavers, they finally did the same for the 5-emotion ones."), 1);
+    stage_macroblock(FileBlock("In July 2024, four decades after researchers solved the 4-emotion beavers, they finally did the same for the 5-emotion ones."));
     year = 2024.05;
     as->add_point({1,2});
     as->add_text(as->num_points-1, {"\\text{5 emotions solved}"});
@@ -1550,7 +1550,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("And just a month earlier, they realized that would be the end of their journey."), 1);
+    stage_macroblock(FileBlock("And just a month earlier, they realized that would be the end of their journey."));
     year = 2023.95;
     as->add_point({1,2});
     as->manager.set({
@@ -1565,7 +1565,7 @@ void higher_domains(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("With up to 5 emotions, all beavers slipping through the cracks in the deciders were fully predictable."), 2);
+    stage_macroblock(FileBlock("With up to 5 emotions, all beavers slipping through the cracks in the deciders were fully predictable."));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     cs.manager.set("as.opacity", "1");
@@ -1573,10 +1573,10 @@ void higher_domains(CompositeScene& cs) {
     cs.render_microblock();
 
     // skelet 1 (leave out?)
-    /*stage_macroblock(FileBlock("Even this beaver fortunately entered a periodic behavior when, using some clever tricks, it was simulated to quindecillions of steps."), 1);
+    /*stage_macroblock(FileBlock("Even this beaver fortunately entered a periodic behavior when, using some clever tricks, it was simulated to quindecillions of steps."));
     cs.render_microblock();*/
 
-    stage_macroblock(FileBlock("But after Ambition, Bitterness, Curiosity, Disgust and Excitement came the sixth emotion: Fear."), 2);
+    stage_macroblock(FileBlock("But after Ambition, Bitterness, Curiosity, Disgust and Excitement came the sixth emotion: Fear."));
     as->add_point();
     for (int i=0; i<5; i++) {
         as->add_icon(0);
@@ -1608,7 +1608,7 @@ void higher_domains(CompositeScene& cs) {
     cs.render_microblock();
 
     // TODO: TNF fractal zoom on antihydra
-    stage_macroblock(FileBlock("And it was brought to the researchers by beavers known as Cryptids."), 2);
+    stage_macroblock(FileBlock("And it was brought to the researchers by beavers known as Cryptids."));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     cs.render_microblock();
@@ -1672,7 +1672,7 @@ void cryptids(CompositeScene& cs) {
     cs.manager.set("as.opacity", "0");
 
 
-    stage_macroblock(FileBlock("This is Antihydra. Its behavior is quite predictable on a low level."), 2);
+    stage_macroblock(FileBlock("This is Antihydra. Its behavior is quite predictable on a low level."));
     parse_tmstring(tmstrs[antihydra], 6, 2, tm);
     tms0->set_tm(tm);
     cs.manager.set({
@@ -1693,7 +1693,7 @@ void cryptids(CompositeScene& cs) {
         {"tms0.iterations", "1800"},
     });
 
-    stage_macroblock(FileBlock("On the right side, there's a bouncy part, which expands until it hits this left edge, at which point the bouncing starts over from further away."), 3);
+    stage_macroblock(FileBlock("On the right side, there's a bouncy part, which expands until it hits this left edge, at which point the bouncing starts over from further away."));
     // zoom in
     cs.manager.transition(MICRO, {
         {"tms0.zoom", "-2.7"},
@@ -1714,7 +1714,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Right after each reset of the bouncy part, the entire situation is characterized by two numbers: The thickness of the edge, and the distance between it and the bouncy part."), 4);
+    stage_macroblock(FileBlock("Right after each reset of the bouncy part, the entire situation is characterized by two numbers: The thickness of the edge, and the distance between it and the bouncy part."));
     cs.fade_subscene(MICRO, "as", 1);
     as->add_point();
     as->add_point();
@@ -1770,7 +1770,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Now we just need to know the rules that determine what these two numbers will turn into when the next reset happens."), 4);
+    stage_macroblock(FileBlock("Now we just need to know the rules that determine what these two numbers will turn into when the next reset happens."));
     as->add_point();
     as->add_text(5,{latex_color(0xff000000, "(t,d)\\ \\to\\ (?,?)")});
     as->manager.set({
@@ -1788,7 +1788,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("In each bounce, the bouncy part expands left by 2 river sections, and it expands right by 1 river section."), 3);
+    stage_macroblock(FileBlock("In each bounce, the bouncy part expands left by 2 river sections, and it expands right by 1 river section."));
     cs.manager.transition(MICRO, {
         {"tms0.vs", "0.7"},
         {"tms0.zoom", "-3"},
@@ -1889,7 +1889,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("So at all times, the location from which the bouncy part started expanding splits the bouncy part in a 2:1 ratio."), 2);
+    stage_macroblock(FileBlock("So at all times, the location from which the bouncy part started expanding splits the bouncy part in a 2:1 ratio."));
     // zoom out to include start of the bouncer, lower a vertical line from it
     as->add_point();
     as->add_point();
@@ -1930,7 +1930,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("By the time of the next reset, it will have expanded right by about half the starting distance to the edge."), 2);
+    stage_macroblock(FileBlock("By the time of the next reset, it will have expanded right by about half the starting distance to the edge."));
     // when it hits the edge, write latex "d" and "(1/2)d" in the appropriate places
     as->add_point({0,1});
     as->add_point({0,1});
@@ -1964,7 +1964,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Then the bouncy part resets, starting from the right end, which means the distance between the edge and the bouncy part gets roughly multiplied by 3/2."), 3);
+    stage_macroblock(FileBlock("Then the bouncy part resets, starting from the right end, which means the distance between the edge and the bouncy part gets roughly multiplied by 3/2."));
     // combine d and (1/2)d into (3/2)d
     as->manager.set({
         {"coll", "{microblock_fraction} 3 ^"},
@@ -1999,13 +1999,13 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(0.5), 1);
+    stage_macroblock(SilenceBlock(0.5));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
 
 
-    stage_macroblock(FileBlock("To see what's happening with the thickness of the edge, let's zoom in on the moment of impact."), 2);
+    stage_macroblock(FileBlock("To see what's happening with the thickness of the edge, let's zoom in on the moment of impact."));
     // zoom in
     cs.manager.transition(MICRO, {
         {"tms0.vs", "0.7"},
@@ -2052,7 +2052,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("In this situation, Antihydra just shrinks the edge by 1 river section and resets the bouncy part."), 2);
+    stage_macroblock(FileBlock("In this situation, Antihydra just shrinks the edge by 1 river section and resets the bouncy part."));
     // make copy of length indicator move downwards and shrink by 1
     as->manager.transition(MICRO, {
         {"p2y", "885"},
@@ -2066,7 +2066,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("But last time, the beaver instead expanded the edge by 2 river sections."), 3);
+    stage_macroblock(FileBlock("But last time, the beaver instead expanded the edge by 2 river sections."));
     // split screen, make copies of length indicator for the other scene as well
     tms1->set_tm(tm);
     cs.manager.set({
@@ -2125,7 +2125,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Whether Antihydra shrinks the edge by 1 or expands it by 2 depends on how many river sections remain between the edge and the bouncy part after all the bounces happen -"), 3);
+    stage_macroblock(FileBlock("Whether Antihydra shrinks the edge by 1 or expands it by 2 depends on how many river sections remain between the edge and the bouncy part after all the bounces happen -"));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
@@ -2157,7 +2157,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("how much of the distance remains when 2 has been subtracted as many times as possible while staying positive."), 2);
+    stage_macroblock(FileBlock("how much of the distance remains when 2 has been subtracted as many times as possible while staying positive."));
     // column of "-2"s dropping on "d-2*[number]" where the number is increasing
     cs.manager.transition(MICRO, {
         {"tms0.x", "0.5"},
@@ -2198,7 +2198,7 @@ void cryptids(CompositeScene& cs) {
         as->text_latex.pop_back();
     }
 
-    stage_macroblock(FileBlock("It depends on the remainder after dividing the distance by 2! Or more simply, the parity of the distance."), 4);
+    stage_macroblock(FileBlock("It depends on the remainder after dividing the distance by 2! Or more simply, the parity of the distance."));
     // number turns into floor((d-1)/2), then "d-2*floor((d-1)/2)" latex transitions into "2-(d modulo 2)"
     ls = make_shared<LatexScene>("\\textcolor{#000000}{d-2\\cdot\\lfloor\\frac{d-1}{2}\\rfloor}", 0.4);
     cs.add_scene(ls, "ls");
@@ -2211,7 +2211,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
 
 
-    stage_macroblock(FileBlock("So, when researchers filled in the details, these are the rules they found."), 1);
+    stage_macroblock(FileBlock("So, when researchers filled in the details, these are the rules they found."));
     cs.fade_subscene(MICRO, "tms0", 0);
     cs.fade_subscene(MICRO, "tms1", 0);
     cs.fade_subscene(MICRO, "as", 0);
@@ -2224,8 +2224,8 @@ void cryptids(CompositeScene& cs) {
         {"b", "1"},
     });
 
-    //stage_macroblock(FileBlock("If the distance is even, multiply it by 3/2, and increase the edge thickness by 2."), 3);
-    stage_macroblock(FileBlock("If the distance is even, increase the edge thickness by 2."), 2);
+    //stage_macroblock(FileBlock("If the distance is even, multiply it by 3/2, and increase the edge thickness by 2."));
+    stage_macroblock(FileBlock("If the distance is even, increase the edge thickness by 2."));
     // latex even case fades in
     cs.fade_subscene(MICRO, "as", 1);
     as->add_point();
@@ -2252,8 +2252,8 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    //stage_macroblock(FileBlock("If the distance is odd, multiply it by 3/2, round down, and decrease the edge thickness by 1."), 3);
-    stage_macroblock(FileBlock("If the distance is odd, decrease the edge thickness by 1."), 2);
+    //stage_macroblock(FileBlock("If the distance is odd, multiply it by 3/2, round down, and decrease the edge thickness by 1."));
+    stage_macroblock(FileBlock("If the distance is odd, decrease the edge thickness by 1."));
     // latex odd case fades in
     as->add_point();
     as->add_text(3, {"d\\text{ is odd}:"});
@@ -2277,14 +2277,14 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("In both cases, multiply the distance by 3/2 and round down."), 2);
+    stage_macroblock(FileBlock("In both cases, multiply the distance by 3/2 and round down."));
     as->manager.transition(MICRO, {
         {"p0o", "0"},
     });
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("And if the edge thickness goes below 0, Antihydra retires."), 3);
+    stage_macroblock(FileBlock("And if the edge thickness goes below 0, Antihydra retires."));
     // latex retirement case fades in
     as->add_point();
     as->add_text(5, {"t<0:"});
@@ -2315,7 +2315,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Starting from distance 8 and edge thickness 0, will Antihydra retire?"), 3);
+    stage_macroblock(FileBlock("Starting from distance 8 and edge thickness 0, will Antihydra retire?"));
     // trajectory table shows up
     as->manager.transition(MICRO, {
         {"p1x", "0.2"},
@@ -2385,7 +2385,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("This is a clean math problem, you don't need to understand beavers in order to try to solve it. In fact, similar problems have been researched a lot before."), 3);
+    stage_macroblock(FileBlock("This is a clean math problem, you don't need to understand beavers in order to try to solve it. In fact, similar problems have been researched a lot before."));
     // latex trajectory
     as->manager.transition(MICRO, {
         {"tp", std::to_string(antihydra_table_n)},
@@ -2425,7 +2425,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If we plot the edge thickness over time, it looks random,"), 1);
+    stage_macroblock(FileBlock("If we plot the edge thickness over time, it looks random,"));
     // graph t
     antihydra_t = 0;
     antihydra_d = 8;
@@ -2452,30 +2452,30 @@ void cryptids(CompositeScene& cs) {
     as->manager.transition(MICRO, "gp", "6.8");
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("and there is one particularly well-known math problem which deals with the unpredictability of how the parity of a number changes if you repeatedly multiply it by 3 and divide by 2:"), 1);
+    stage_macroblock(FileBlock("and there is one particularly well-known math problem which deals with the unpredictability of how the parity of a number changes if you repeatedly multiply it by 3 and divide by 2:"));
     // TODO: zoom out to show a scaled up collatz tree
     // alternatively, since there won't be time for such fancy stuff, just put in some png
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("The Collatz conjecture, about which Paul Erdős famously said 'Mathematics may not be ready for such problems.'"), 1);
+    stage_macroblock(FileBlock("The Collatz conjecture, about which Paul Erdős famously said 'Mathematics may not be ready for such problems.'"));
     // TODO: latex "collatz conjecture" fades in, then paul erdos with the quote fades in
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("With six emotions, we are granted sufficiently expressive behavior so as to express problems yet unsolved by modern mathematics. That's what cryptids are."), 1);
+    stage_macroblock(FileBlock("With six emotions, we are granted sufficiently expressive behavior so as to express problems yet unsolved by modern mathematics. That's what cryptids are."));
     // TODO: fade out, then show antihydra art from kayo
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(2), 1);
+    stage_macroblock(SilenceBlock(2));
     cs.render_microblock();
 
 
-    stage_macroblock(FileBlock("But wait, we can at least make a probabilistic analysis!"), 1);
+    stage_macroblock(FileBlock("But wait, we can at least make a probabilistic analysis!"));
     // TODO: antihydra art fades out
     cs.render_microblock();
     as->reset();
 
-    stage_macroblock(FileBlock("While Antihydra's actual behavior is fully deterministic, as far as we can tell, there are no patterns in the thickness that don't also appear in a random walk."), 2);
+    stage_macroblock(FileBlock("While Antihydra's actual behavior is fully deterministic, as far as we can tell, there are no patterns in the thickness that don't also appear in a random walk."));
     cs.fade_subscene(MICRO, "as", 1);
     as->add_point();
     as->add_point({0});
@@ -2584,14 +2584,14 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("We can pretend that each change in the edge thickness is determined by a simple coin flip, rather than the parity of the distance."), 1);
+    stage_macroblock(FileBlock("We can pretend that each change in the edge thickness is determined by a simple coin flip, rather than the parity of the distance."));
     // bring up the table again, but replace the d column with coins flipping
     as->manager.transition(MICRO, {
         {"tp", std::to_string(antihydra_table_n+2)},
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Then we can calculate the probability that, from some initial value, the edge thickness will eventually go below 0."), 3);
+    stage_macroblock(FileBlock("Then we can calculate the probability that, from some initial value, the edge thickness will eventually go below 0."));
     // graph reshapes to drop to -1, then graph expands to the whole screen while table goes offscreen and latex t_0 appears, then latex "P(t_0 -> -1) = 1/phi^{t_0+1}" appears below it
     as->manager.transition(MICRO, {
         {"p1x", "0.8"},
@@ -2636,7 +2636,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Starting at 0, the probability of retiring is quite high, but most of that comes from retiring almost immediately, which we know Antihydra doesn't do."), 5);
+    stage_macroblock(FileBlock("Starting at 0, the probability of retiring is quite high, but most of that comes from retiring almost immediately, which we know Antihydra doesn't do."));
     // substitute in 0 and adjust graph to just be one point at (0,0)
     antihydra_t = 0;
     antihydra_d = 49;
@@ -2699,7 +2699,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Researchers have simulated Antihydra for a long time, and after all those simulations, the edge thickness is over 137 billion, which makes the retiring probability less than 1 in 10^(28 billion). Basically zero."), 2);
+    stage_macroblock(FileBlock("Researchers have simulated Antihydra for a long time, and after all those simulations, the edge thickness is over 137 billion, which makes the retiring probability less than 1 in 10^(28 billion). Basically zero."));
     cs.manager.set("ls.opacity", "0");
     as->reset();
     // extend graph a lot
@@ -2783,7 +2783,7 @@ void cryptids(CompositeScene& cs) {
     ls->begin_latex_transition(MICRO, "P(137000000000 \\to -1) \\approx 0%");
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("We can take an educated guess that Antihydra doesn't retire."), 2);
+    stage_macroblock(FileBlock("We can take an educated guess that Antihydra doesn't retire."));
     // the "P \approx 0" centers as everything else fades out
     ls->begin_latex_transition(MICRO, "P \\approx 0\\%");
     cs.fade_subscene(MICRO, "as", 0);
@@ -2791,13 +2791,13 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(0.5), 1);
+    stage_macroblock(SilenceBlock(0.5));
     cs.fade_subscene(MICRO, "ls", 0);
     cs.render_microblock();
     as->reset();
 
 
-    stage_macroblock(FileBlock("Soon after Antihydra, other cryptids with 6 emotions started being discovered."), 3);
+    stage_macroblock(FileBlock("Soon after Antihydra, other cryptids with 6 emotions started being discovered."));
     // antihydra spacetime fades in
     cs.move_to_back("as");
     cs.fade_subscene(MICRO, "as", 1);
@@ -2862,7 +2862,7 @@ void cryptids(CompositeScene& cs) {
     cs.fade_subscene(MICRO, "tms1", 0);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("They lie on a spectrum of how sure we are that they're unsolvable."), 2);
+    stage_macroblock(FileBlock("They lie on a spectrum of how sure we are that they're unsolvable."));
     // spectrum shows up
     spect_start = as->num_points;
     ln = as->line_endpoints.size();
@@ -2879,7 +2879,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("On one end of the spectrum we have the cryptids that are unpredictable because they multiply by fractions and then use remainders as coin flips, which are called Collatz-like."), 4);
+    stage_macroblock(FileBlock("On one end of the spectrum we have the cryptids that are unpredictable because they multiply by fractions and then use remainders as coin flips, which are called Collatz-like."));
     cs.manager.transition(MICRO, {
         {"tms0.x", "0.3"},
         {"tms2.x", "0.3"},
@@ -2892,7 +2892,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("On the other end, we have some beavers who seem chaotic, but have a sort of buffer zone preventing them from retiring, and this buffer zone empirically seems to mostly grow."), 5);
+    stage_macroblock(FileBlock("On the other end, we have some beavers who seem chaotic, but have a sort of buffer zone preventing them from retiring, and this buffer zone empirically seems to mostly grow."));
     cs.move_to_front("tms3");
     cs.fade_subscene(MICRO, "tms3", 1);
     parse_tmstring(tmstrs[chaos_with_buffer], 6, 2, tm);
@@ -2938,14 +2938,14 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("We don't understand the chaos, so maybe there is some way for us to prove the buffer zone will stay there forever, but that would be surprising."), 1);
+    stage_macroblock(FileBlock("We don't understand the chaos, so maybe there is some way for us to prove the buffer zone will stay there forever, but that would be surprising."));
     cs.manager.transition(MICRO, {
         {"tms3.zoom", "-4.5"},
         {"tms3.stfy", "7500"},
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("The existence of this buffer zone allows the remaining chaos to be chaos."), 2);
+    stage_macroblock(FileBlock("The existence of this buffer zone allows the remaining chaos to be chaos."));
     // show CPS, CTL, FAR failing to decide it, maybe?
     cs.manager.transition(MICRO, {
         {"tms3.zoom", "-5.5"},
@@ -2961,11 +2961,11 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
 
     // leave this out?
-    //stage_macroblock(FileBlock("It's no longer likely to have a pattern hidden in it that would prevent the beaver from retiring, because the buffer zone is enough to explain why the beaver hasn't retired by pure chance - it wasn't given many chances."), 1);
+    //stage_macroblock(FileBlock("It's no longer likely to have a pattern hidden in it that would prevent the beaver from retiring, because the buffer zone is enough to explain why the beaver hasn't retired by pure chance - it wasn't given many chances."));
     // highlight the "chances" - moments when the buffer was expended
     //cs.render_microblock();
 
-    stage_macroblock(FileBlock("In between those extremes lie beavers like Space Needle, and the currently unnamed beaver who inspired the Beaver Math Olympiad, a collection of problems stated in the style of math olympiads, but the problems all come from studying beavers."), 6);
+    stage_macroblock(FileBlock("In between those extremes lie beavers like Space Needle, and the currently unnamed beaver who inspired the Beaver Math Olympiad, a collection of problems stated in the style of math olympiads, but the problems all come from studying beavers."));
     // unexpand the spacetime diagram to reveal the rest of the spectrum again, add Space Needle and BMO1 to the spectrum, and show a scrolling BMO wiki page
     cs.manager.transition(MICRO, {
         {"tms3.x", "0.7"},
@@ -3050,7 +3050,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
 
 
-    stage_macroblock(FileBlock("All of these cryptids are expected not to retire."), 2);
+    stage_macroblock(FileBlock("All of these cryptids are expected not to retire."));
     cs.fade_subscene(MICRO, "as", 1);
     as->reset();
     create_spectrum(as);
@@ -3089,7 +3089,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("And that makes sense, because if they were likely to retire, then they would be likely to retire early enough for us to see it."), 1);
+    stage_macroblock(FileBlock("And that makes sense, because if they were likely to retire, then they would be likely to retire early enough for us to see it."));
     as->add_point();
     as->manager.set({
         {"p" + std::to_string(as->num_points-1) + "x", "<p0xeq> <p1xeq> 0.1 lerp"},
@@ -3102,7 +3102,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If we saw them retire, then they would be solved, and therefore not cryptids."), 1);
+    stage_macroblock(FileBlock("If we saw them retire, then they would be solved, and therefore not cryptids."));
     as->manager.set({
         {"p" + std::to_string(as->num_points-1) + "o", "1 {microblock_fraction} -"},
     });
@@ -3112,7 +3112,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("But are there any exceptions?"), 2);
+    stage_macroblock(FileBlock("But are there any exceptions?"));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
@@ -3120,7 +3120,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
 
 
-    stage_macroblock(FileBlock("Meet Lucy. She really wants to see an eclipse, and while building her dams, she often checks if an eclipse is happening."), 5);
+    stage_macroblock(FileBlock("Meet Lucy. She really wants to see an eclipse, and while building her dams, she often checks if an eclipse is happening."));
     // TODO: make lucy animations better, this shits boring
     cs.fade_subscene(MICRO, "as", 1);
     as->add_point();
@@ -3165,7 +3165,7 @@ void cryptids(CompositeScene& cs) {
     // TODO: thought bubble saying "dang, i missed it!"
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("If she gets to see her creation in the light of an eclipse, she will retire, but until then, she will keep building dams, to make the view during the eclipse as beautiful as she can."), 1);
+    stage_macroblock(FileBlock("If she gets to see her creation in the light of an eclipse, she will retire, but until then, she will keep building dams, to make the view during the eclipse as beautiful as she can."));
     as->text_latex[0] = {"\\text{Maybe someday...}"};
     tms0->reset({0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, 0, 30);
     cs.manager.set({
@@ -3181,7 +3181,7 @@ void cryptids(CompositeScene& cs) {
         {"tms0.stfx", "30"},
     });
 
-    stage_macroblock(FileBlock("Each time there's an eclipse, she has a 1 in 5 chance of seeing it, but she missed the first three eclipses."), 1);
+    stage_macroblock(FileBlock("Each time there's an eclipse, she has a 1 in 5 chance of seeing it, but she missed the first three eclipses."));
     // third one at day 445256195, start from 0^inf (10)^a A> (10)^b 0^inf, thought bubble saying "dang, i missed it!" again
     as->text_latex[0] = {"\\text{Day 445256", "}"};
     tms0->reset({1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0}, 0, 2);
@@ -3199,12 +3199,12 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(0.5), 1);
+    stage_macroblock(SilenceBlock(0.5));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
 
-    stage_macroblock(FileBlock("While we can predict the next eclipse based on what happened before the last one, predicting when exactly Lucy will check for it is difficult, because Lucy computes a Collatz-like sequence, just like Antihydra."), 4);
+    stage_macroblock(FileBlock("While we can predict the next eclipse based on what happened before the last one, predicting when exactly Lucy will check for it is difficult, because Lucy computes a Collatz-like sequence, just like Antihydra."));
     cs.fade_subscene(MICRO, "tms0", 0);
     cs.fade_subscene(MICRO, "as", 1);
     as->add_point();
@@ -3248,7 +3248,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("In our world, the intervals between eclipses are all equally long, around half a year."), 3);
+    stage_macroblock(FileBlock("In our world, the intervals between eclipses are all equally long, around half a year."));
     // show timeline of irl eclipses, with the interval lengths written
     for (int i=0; i<ecl_timeline_n; i++) {
         as->manager.transition(MICRO, "i"+std::to_string(i)+"o", "0");
@@ -3300,7 +3300,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("In Lucy's world, eclipses are much more rare - each interval's length is exponential in the previous interval's length."), 3);
+    stage_macroblock(FileBlock("In Lucy's world, eclipses are much more rare - each interval's length is exponential in the previous interval's length."));
     // replace irl eclipse interval lengths with those from lucy's world, and show the exponential approximations
     as->manager.transition(MICRO, {
         {"t0o", "0"},
@@ -3317,7 +3317,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("This is why we've only been able to see that Lucy missed the first few eclipses. The date of the next one has 2900 digits!"), 1);
+    stage_macroblock(FileBlock("This is why we've only been able to see that Lucy missed the first few eclipses. The date of the next one has 2900 digits!"));
     // extend timeline rightwards to show next few eclipses
     as->manager.transition(MICRO, {
         {"p0x", "-0.25"},
@@ -3326,7 +3326,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("However, since the probability of missing all infinitely many 20% chances is 0, Lucy's probability of eventually retiring is 100%."), 1);
+    stage_macroblock(FileBlock("However, since the probability of missing all infinitely many 20% chances is 0, Lucy's probability of eventually retiring is 100%."));
     as->manager.transition(MICRO, {
         {"p0x", std::to_string(-1.0f/(ecl_timeline_n+1))},
         {"p1x", std::to_string(1+1.0f/(ecl_timeline_n+1))},
@@ -3340,7 +3340,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
 
 
-    stage_macroblock(FileBlock("There are a few other beavers like Lucy. They compute a Collatz-like random walk that always decreases."), 3);
+    stage_macroblock(FileBlock("There are a few other beavers like Lucy. They compute a Collatz-like random walk that always decreases."));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
@@ -3398,7 +3398,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Every time it drops to 0, they either retire, or they reset it to the large number that they've been repeatedly multiplying to get their coin flips."), 2);
+    stage_macroblock(FileBlock("Every time it drops to 0, they either retire, or they reset it to the large number that they've been repeatedly multiplying to get their coin flips."));
     // shrink graph and show retirement option
     as->manager.transition(MICRO, {
         {"p0x", "0.04"},
@@ -3495,17 +3495,17 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    //stage_macroblock(FileBlock("Whether they retire is based on whether the random walk skips 0 and goes into the negatives (which also works like a coin flip), and sometimes one more coin flip."), 1);
-    stage_macroblock(FileBlock("Whether they retire is based on more coin flips."), 1);
+    //stage_macroblock(FileBlock("Whether they retire is based on whether the random walk skips 0 and goes into the negatives (which also works like a coin flip), and sometimes one more coin flip."));
+    stage_macroblock(FileBlock("Whether they retire is based on more coin flips."));
     // TODO: something
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(0.5), 1);
+    stage_macroblock(SilenceBlock(0.5));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
 
-    stage_macroblock(FileBlock("They're called eclipse machines, and they are the most common type of cryptids that are expected to retire."), 3);
+    stage_macroblock(FileBlock("They're called eclipse machines, and they are the most common type of cryptids that are expected to retire."));
     cs.fade_subscene(MICRO, "as", 1);
     // back to cryptid spectrum
     spect_start = as->num_points;
@@ -3564,7 +3564,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("For all we know, they might still avoid retirement forever, because they aren't truly random, and even if they were, probability 0 doesn't mean that it's impossible."), 1);
+    stage_macroblock(FileBlock("For all we know, they might still avoid retirement forever, because they aren't truly random, and even if they were, probability 0 doesn't mean that it's impossible."));
     // coin flipping heads over and over and over again
     cs.fade_subscene(MICRO, "tms0", -1);
     cs.fade_subscene(MICRO, "tms2", -1);
@@ -3589,7 +3589,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("But we're preeeetty sure they do eventually retire, they just take so long that we don't get to see it, and they get to keep their cryptid status."), 3);
+    stage_macroblock(FileBlock("But we're preeeetty sure they do eventually retire, they just take so long that we don't get to see it, and they get to keep their cryptid status."));
     cs.render_microblock();
     cs.render_microblock();
     cs.fade_subscene(MICRO, "as", 0);
@@ -3599,31 +3599,31 @@ void cryptids(CompositeScene& cs) {
 
     // leave this one out?
     /*
-    stage_macroblock(FileBlock("With one exception, that is. A cryptid that, after seeing an eclipse, doesn't necessarily retire."), 1);
+    stage_macroblock(FileBlock("With one exception, that is. A cryptid that, after seeing an eclipse, doesn't necessarily retire."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Instead, it has a 40% chance to retire, and a 60% chance to start moving periodically forever."), 1);
+    stage_macroblock(FileBlock("Instead, it has a 40% chance to retire, and a 60% chance to start moving periodically forever."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("For this eclipse machine, even our best guess is not so black-and-white."), 1);
+    stage_macroblock(FileBlock("For this eclipse machine, even our best guess is not so black-and-white."));
     cs.render_microblock();
     */
 
 
-    stage_macroblock(FileBlock("You might be wondering: Why are they called eclipse *machines*?"), 1);
+    stage_macroblock(FileBlock("You might be wondering: Why are they called eclipse *machines*?"));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Well, the beavers we've been talking about are actually what mathematicians call Turing machines."), 1);
+    stage_macroblock(FileBlock("Well, the beavers we've been talking about are actually what mathematicians call Turing machines."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("They were discovered by Alan Turing, the father of computer science, and they are the original inspiration for how modern computers work."), 1);
+    stage_macroblock(FileBlock("They were discovered by Alan Turing, the father of computer science, and they are the original inspiration for how modern computers work."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("For any program you can run on your computer, there's a beaver out there doing the exact same thing on a river!"), 1);
+    stage_macroblock(FileBlock("For any program you can run on your computer, there's a beaver out there doing the exact same thing on a river!"));
     cs.render_microblock();
 
 
-    stage_macroblock(FileBlock("So far, all beavers we talked about could only build two types of dams (counting 'no dam' as a type of dam)."), 2);
+    stage_macroblock(FileBlock("So far, all beavers we talked about could only build two types of dams (counting 'no dam' as a type of dam)."));
     parse_tmstring("0RB1R-1R-1R-1R-_1RC1R-1R-1R-1R-_2RD1R-1R-1R-1R-_3RE1R-1R-1R-1R-_4RA1R-1R-1R-1R-", 5, 5, tm);
     tms0->set_tm(tm);
     cs.fade_subscene(MICRO, "tms0", 1);
@@ -3646,7 +3646,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Being able to build other types of dams increases the potential for complex behavior, which lets even beavers with very few emotions be cryptids."), 4);
+    stage_macroblock(FileBlock("Being able to build other types of dams increases the potential for complex behavior, which lets even beavers with very few emotions be cryptids."));
     // more dam icons
     cs.manager.transition(MICRO, {
         {"tms0.iterations", "5"},
@@ -3661,7 +3661,7 @@ void cryptids(CompositeScene& cs) {
     // TODO: TNF fractal zoom to bigfoot
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("The first small cryptid ever discovered was Bigfoot, and it has 3 emotions and 3 different kinds of dams."), 3);
+    stage_macroblock(FileBlock("The first small cryptid ever discovered was Bigfoot, and it has 3 emotions and 3 different kinds of dams."));
     as->reset();
     shown_tms = {bigfoot, probv_champ, wily_coyote, coyote_like};
     for (int i=0; i<4; i++) {
@@ -3725,12 +3725,12 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("It is one of only four unsolved beavers with 3 emotions and 3 types of dams!"), 2);
+    stage_macroblock(FileBlock("It is one of only four unsolved beavers with 3 emotions and 3 types of dams!"));
     for (int i=1; i<4; i++) cs.fade_subscene(MICRO, "tms" + std::to_string(i), 1);
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("The other 3 seem to also be cryptids, but they are on the less clear-cut end of the cryptid spectrum."), 3);
+    stage_macroblock(FileBlock("The other 3 seem to also be cryptids, but they are on the less clear-cut end of the cryptid spectrum."));
     // cryptid spectrum
     spect_start = as->num_points;
     create_spectrum(as, true);
@@ -3740,7 +3740,7 @@ void cryptids(CompositeScene& cs) {
     for (int i=0; i<4; i++) connect_to_spectrum(as, spect_start, (spect_start / 4) * i, spect_pos[shown_tms[i]], 0.5);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("One of them is expected to eventually retire, but it's not an eclipse machine. Its strange behavior even led researchers to having a pretty tight estimate of when exactly it will retire - it should take close to 10^278 days."), 5);
+    stage_macroblock(FileBlock("One of them is expected to eventually retire, but it's not an eclipse machine. Its strange behavior even led researchers to having a pretty tight estimate of when exactly it will retire - it should take close to 10^278 days."));
     // expand probv champ to the whole screen
     cs.move_to_front("tms1");
     cs.manager.set({
@@ -3767,7 +3767,7 @@ void cryptids(CompositeScene& cs) {
     cs.render_microblock();
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("The smallest cryptids with only 2 emotions have 5 dam types, and one of them is Hydra, the older sibling of Antihydra."), 4);
+    stage_macroblock(FileBlock("The smallest cryptids with only 2 emotions have 5 dam types, and one of them is Hydra, the older sibling of Antihydra."));
     // maybe do this on the cryptid spectrum after unexpanding probv 3x3 champ?
     cs.fade_subscene(MICRO, "tms1", 0);
     cs.render_microblock();
@@ -3794,7 +3794,7 @@ void cryptids(CompositeScene& cs) {
     cs.fade_subscene(MICRO, "tms0", 0);
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Hydra computes almost the same thing as Antihydra, but the roles of odd and even numbers are swapped, and the starting numbers are different."), 3);
+    stage_macroblock(FileBlock("Hydra computes almost the same thing as Antihydra, but the roles of odd and even numbers are swapped, and the starting numbers are different."));
     // bring up the antihydra rules again but turn them into hydra rules
     cs.fade_subscene(MICRO, "as", 1);
     as->add_point();
@@ -3910,7 +3910,7 @@ void cryptids(CompositeScene& cs) {
     });
 
 
-    stage_macroblock(FileBlock("Now, all these small cryptids were discovered in the wild, as researchers were sifting through unsolved beavers. Someone decided to try to solve a specific beaver, and discovered a difficult math problem hidden within."), 5);
+    stage_macroblock(FileBlock("Now, all these small cryptids were discovered in the wild, as researchers were sifting through unsolved beavers. Someone decided to try to solve a specific beaver, and discovered a difficult math problem hidden within."));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
@@ -3961,7 +3961,7 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("But before that, there already were some known cryptids. They were discovered by researchers constructing them."), 2);
+    stage_macroblock(FileBlock("But before that, there already were some known cryptids. They were discovered by researchers constructing them."));
     cs.render_microblock();
     as->manager.set({
         {"t0y", "0 pi {microblock_fraction} smoothlerp sin -0.17 *"},
@@ -3977,7 +3977,7 @@ void cryptids(CompositeScene& cs) {
         {"t1y", "0"},
     });
 
-    stage_macroblock(FileBlock("Someone started with a difficult math problem, and worked backwards to find a beaver whose retirement depends on that problem. This is essentially programming."), 3);
+    stage_macroblock(FileBlock("Someone started with a difficult math problem, and worked backwards to find a beaver whose retirement depends on that problem. This is essentially programming."));
     // latex "difficult problem --(programming)-> cryptid"
     as->manager.transition(MICRO, {
         {"t2o", "0"},
@@ -3989,12 +3989,12 @@ void cryptids(CompositeScene& cs) {
     });
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(0.5), 1);
+    stage_macroblock(SilenceBlock(0.5));
     cs.fade_subscene(MICRO, "as", 0);
     cs.render_microblock();
     as->reset();
 
-    stage_macroblock(FileBlock("A few examples include the Riemann hypothesis, the consistency of ZFC set theory, the Goldbach conjecture, and an Erdos problem."), 5);
+    stage_macroblock(FileBlock("A few examples include the Riemann hypothesis, the consistency of ZFC set theory, the Goldbach conjecture, and an Erdos problem."));
     // log-log plot
     cs.fade_subscene(MICRO, "as", 1);
     as->add_point();
@@ -4038,18 +4038,18 @@ void cryptids(CompositeScene& cs) {
         if (i != 3) cs.render_microblock();
     }
 
-    stage_macroblock(FileBlock("The bias towards many emotions and few dam types is due to the similarity to other programming languages."), 1);
+    stage_macroblock(FileBlock("The bias towards many emotions and few dam types is due to the similarity to other programming languages."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("Even with only 2 dam types available, adding a line of code can often directly translate into adding a few more emotions. With a fixed number of emotions, additional dam types do not provide the same luxury."), 1);
+    stage_macroblock(FileBlock("Even with only 2 dam types available, adding a line of code can often directly translate into adding a few more emotions. With a fixed number of emotions, additional dam types do not provide the same luxury."));
     cs.render_microblock();
 
     // leave out?
     /*
-    stage_macroblock(FileBlock("After Bigfoot and Hydra were discovered, people tried to construct equivalent cryptids with 2 symbols."), 1);
+    stage_macroblock(FileBlock("After Bigfoot and Hydra were discovered, people tried to construct equivalent cryptids with 2 symbols."));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("For Hydra, they got one with 10 states, and for Bigfoot, they fit the problem in only 7 states. That's almost as small as 2-symbol cryptids get!"), 1);
+    stage_macroblock(FileBlock("For Hydra, they got one with 10 states, and for Bigfoot, they fit the problem in only 7 states. That's almost as small as 2-symbol cryptids get!"));
     cs.render_microblock();
     */
 

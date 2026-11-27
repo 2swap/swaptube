@@ -36,21 +36,19 @@ void render_video() {
     const std::string qk = "-0.235495538714";
     */
 
-    const std::string x = "0.49995335936557356";
-    const std::string y = "0.31268900632874175";
-    const std::string z = "0.74691659212574901";
+    const std::string x = "0.4999534243474969";
+    const std::string y = "0.31268892288432054";
+    const std::string z = "0.74691659344410122";
     const std::string q1 = "-0.295876521928";
     const std::string qi = "0.632884003983";
     const std::string qj = "-0.325099928934";
     const std::string qk = "-0.637357793928";
 
-    // The camera lives in the composite's state; the fractal and the wireframe
-    // overlay both read it from there, so they stay in register.
     CompositeScene cs;
     auto bs = std::make_shared<BeaverTNF3DScene>();
     auto ts = std::make_shared<ThreeDimensionScene>();
     cs.add_scene(bs, "bs");
-    cs.add_scene(ts, "ts");   // added last: drawn over the fractal
+    cs.add_scene(ts, "ts");
 
     cs.manager.set({
         {"target_x", x},
@@ -61,7 +59,7 @@ void render_video() {
         {"qj", "0"},
         {"qk", "0"},
         {"camera_distance_exp", ".5"},
-        {"camera_distance", "<camera_distance_exp> exp 0.000000105791925107 +"},
+        {"camera_distance", "<camera_distance_exp> exp"},
         {"fov", ".5"},
     });
     bs->manager.set({
@@ -92,21 +90,31 @@ void render_video() {
     // root cube wireframe
     add_grid_lines(*ts, {{0, 1}, {0, 1}, {0, 1}}, {{}, {}, {}}, 0xffffffff, 1);
 
-    stage_macroblock(SilenceBlock(4), 1);
+    stage_macroblock(SilenceBlock(4));
     cs.manager.transition(MICRO, {{"q1", "-.5"}, {"qi", "{t} cos"}, {"qj", "{t} sin"}});
     cs.render_microblock();
 
     // depth 1 wireframe
     add_grid_lines(*ts, {{0, .5, 1}, {0, .5, 1}, {0, 1. / 3, 2. / 3, 1}}, {{0, 1}, {0, 1}, {0, 1}}, 0xff888888, 1);
 
-    stage_macroblock(SilenceBlock(1), 1);
+    stage_macroblock(SilenceBlock(1));
     cs.manager.transition(MICRO, {{"q1", q1}, {"qi", qi}, {"qj", qj}, {"qk", qk}});
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(.1), 1);
+    cs.fade_subscene(MICRO, "ts", 0);
+    stage_macroblock(SilenceBlock(.3));
+    cs.render_microblock();
+    cs.remove_subscene("ts");
+
+    stage_macroblock(SilenceBlock(1.4));
+    cs.manager.transition(MICRO, "camera_distance_exp", "-26");
     cs.render_microblock();
 
-    stage_macroblock(SilenceBlock(14), 1);
-    cs.manager.transition(MICRO, "camera_distance_exp", "-26");
+    stage_macroblock(SilenceBlock(1));
+    cs.render_microblock();
+    bs->manager.set({
+        {"max_steps", "300"},
+        {"max_tnf_depth", "30"},
+    });
     cs.render_microblock();
 }

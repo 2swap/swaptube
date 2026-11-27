@@ -124,7 +124,7 @@ void intro_rope_old(){
     RopeScene rs2("io_in/loop_trivial", vec2(1, 1));
     RopeScene rs3("io_in/loop_comm", vec2(1, 1));
     RopeScene rs4("io_in/loop_comm", vec2(1, 1));
-    stage_macroblock(SilenceBlock(10), 6);
+    stage_macroblock(SilenceBlock(10));
     
     rs.render_microblock();
 
@@ -146,7 +146,7 @@ void intro_rope_old(){
     rs2.render_microblock();
 
 
-    stage_macroblock(SilenceBlock(10), 4);
+    stage_macroblock(SilenceBlock(10));
     
     rs3.add_pin(vec2(0.25, 0.3));
     rs3.add_pin(vec2(0.75, 0.3));
@@ -406,13 +406,13 @@ void test_latex(){
     string latex_formula = "\\frac{7!\\times 3^6\\times 24!^{\\frac{n^2-2n-3\\times (n\\, mod\\, 2)}{4}}\\times (24\\times 12!\\times 2^{10})^{n\\, mod \\, 2}}{4!^{6\\times\\frac{(n-2)^2-n\\, mod\\, 2}{4}}}";
     string latex_oui = "OUI";
     LatexScene ls(latex_formula, 1);
-    stage_macroblock(SilenceBlock(1), 1);
+    stage_macroblock(SilenceBlock(1));
     ls.render_microblock();
 }
 
 void cube_corner_in_center(){
     RubiksScene rs;
-    stage_macroblock(SilenceBlock(1), 1);
+    stage_macroblock(SilenceBlock(1));
 
     quat yaw_quat = quat(cos(0.125 * M_PI), 0, sin(0.125 * M_PI), 0);
     quat pitch_quat = quat(cos(-0.098 * M_PI), sin(-0.098 * M_PI), 0, 0);
@@ -433,7 +433,7 @@ void cube_corner_in_center(){
     rs.render_microblock();
 
 
-    stage_macroblock(SilenceBlock(5), 3);
+    stage_macroblock(SilenceBlock(5));
     
     rs.exec_move_from_slice("R");
     rs.render_microblock();
@@ -474,13 +474,13 @@ void cube_corner_in_center(){
 
 
 
-    // stage_macroblock(SilenceBlock(10), 1);
+    // stage_macroblock(SilenceBlock(10));
     // rs.render_microblock();
 }
 
 void test_voice(){
     RubiksScene rs;
-    stage_macroblock(FileBlock("nothing"), 1);
+    stage_macroblock(FileBlock("nothing"));
     rs.render_microblock();
 }
 
@@ -489,7 +489,7 @@ void intro(CompositeScene& cs){
     shared_ptr<RubiksScene> rs = make_shared<RubiksScene>();
     cs.add_scene(rs, "rs");
 
-    stage_macroblock(SilenceBlock(2), 1);
+    stage_macroblock(SilenceBlock(2));
     rs->manager.transition(MACRO, {
         {"q1", "0.5"},
         {"qi", "{t} sin"},
@@ -500,10 +500,10 @@ void intro(CompositeScene& cs){
     cs.render_microblock();
 
     
-    stage_macroblock(FileBlock("nothing"), 1);
+    stage_macroblock(FileBlock("nothing"));
     cs.render_microblock();
 
-    stage_macroblock(FileBlock("nothing again test"), 1);
+    stage_macroblock(FileBlock("nothing again test"));
     cs.render_microblock();
 
 
@@ -522,19 +522,19 @@ void graph_one(){
         {"cube_size", "3"},
     });
 
-    stage_macroblock(FileBlock("Now let's do the same with a 3x3 !"), 1);
+    stage_macroblock(FileBlock("Now let's do the same with a 3x3 !"));
     rgs.add_cube("", true, false);
     rgs.render_microblock();
 
-    stage_macroblock(FileBlock("let's make a random turn, we are now on one of those twelve nodes"), 1);
+    stage_macroblock(FileBlock("let's make a random turn, we are now on one of those twelve nodes"));
     rgs.add_children({"R", "U", "F", "R'", "U'", "F'", "L", "D", "B", "L'", "D'", "B'"}, true, false, false);
     rgs.render_microblock();
 
-    stage_macroblock(FileBlock("now a second turn"), 1);
+    stage_macroblock(FileBlock("now a second turn"));
     rgs.add_children({"R", "U", "F", "R'", "U'", "F'", "L", "D", "B", "L'", "D'", "B'"}, true, false, false);
     rgs.render_microblock();
 
-    stage_macroblock(FileBlock("and a third"), 1);
+    stage_macroblock(FileBlock("and a third"));
     rgs.add_children({"R", "U", "F", "R'", "U'", "F'", "L", "D", "B", "L'", "D'", "B'"}, true, false, false);
     rgs.render_microblock();
     
@@ -542,17 +542,17 @@ void graph_one(){
 
 void test_rope(){
     RopeScene rs("io_in/loop_example_0", vec2(1, 1));
-    stage_macroblock(SilenceBlock(10), 1);
+    stage_macroblock(SilenceBlock(10));
     
     rs.render_microblock();
 }
 
 void t_perm(){
     RubiksScene rs;
-    stage_macroblock(SilenceBlock(1), 1);
+    stage_macroblock(SilenceBlock(1));
     rs.render_microblock();
 
-    stage_macroblock(SilenceBlock(10), 14);
+    stage_macroblock(SilenceBlock(10));
     rs.exec_move_from_slice("R");
     rs.render_microblock();
 
@@ -792,13 +792,13 @@ void cube_graph_path(){
     double hash = solved.get_hash(cube_size);
     vector<double> path = {hash};
 
-    stage_macroblock(SilenceBlock(1), 1);
+    stage_macroblock(SilenceBlock(1));
     rgs->add_cube("", false, false);
     rgs->set_highlight(hash); // le point rouge apparaît sur le cube résolu
     cs.render_microblock();
 
     // Aller : U, R, D. Chaque coup crée un nœud et le point le suit.
-    stage_macroblock(SilenceBlock(3), 3);
+    stage_macroblock(SilenceBlock(3));
     for(const string& move : forward){
         rs->exec_move_from_slice(move);
         hash = rgs->add_specific_child(hash, move, false, false, false);
@@ -808,14 +808,14 @@ void cube_graph_path(){
     }
 
     // Retour : D', R', U'. Les nœuds existent déjà, le point repasse dessus.
-    stage_macroblock(SilenceBlock(3), 3);
+    stage_macroblock(SilenceBlock(3));
     for(int i = 0; i < (int)backward.size(); i++){
         rs->exec_move_from_slice(backward[i]);
         rgs->move_highlight(path[path.size() - 2 - i]);
         cs.render_microblock();
     }
 
-    stage_macroblock(SilenceBlock(2), 1);
+    stage_macroblock(SilenceBlock(2));
     cs.render_microblock();
 }
 
