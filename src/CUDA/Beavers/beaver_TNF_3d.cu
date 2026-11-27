@@ -68,18 +68,22 @@ __device__ void raytrace_block(RayState& r, bool inside) {
         return;
     }
 
-    Cuda::vec3 whichface = Cuda::vec3((r.dir.x > 0) == inside, (r.dir.y > 0) == inside, (r.dir.z > 0) == inside);
-    Cuda::vec3 dists = (r.l[r.plen-1] + whichface * (r.u[r.plen-1] - r.l[r.plen-1]) - r.origin) / r.dir;
-    dists *= Cuda::vec3(dists.x >= 0, dists.y >= 0, dists.z >= 0);
+    float enter = -INF, exit = INF;
     r.face = -1;
-    r.face += (r.face == -1 && in_block(r.origin + r.dir * dists.x, r.l[r.plen-1], r.u[r.plen-1], 1)) * (((r.dir.x > 0) == inside) + 1);
-    r.face += (r.face == -1 && in_block(r.origin + r.dir * dists.y, r.l[r.plen-1], r.u[r.plen-1], 2)) * (((r.dir.y > 0) == inside) + 3);
-    r.face += (r.face == -1 && in_block(r.origin + r.dir * dists.z, r.l[r.plen-1], r.u[r.plen-1], 4)) * (((r.dir.z > 0) == inside) + 5);
-    Cuda::vec3 tolerance = (r.u[r.plen-1] - r.l[r.plen-1]) * 0.00001;
-    r.face += (r.face == -1 && in_block(r.origin + r.dir * dists.x, r.l[r.plen-1]-tolerance, r.u[r.plen-1]+tolerance, 1)) * (((r.dir.x > 0) == inside) + 1);
-    r.face += (r.face == -1 && in_block(r.origin + r.dir * dists.y, r.l[r.plen-1]-tolerance, r.u[r.plen-1]+tolerance, 2)) * (((r.dir.y > 0) == inside) + 3);
-    r.face += (r.face == -1 && in_block(r.origin + r.dir * dists.z, r.l[r.plen-1]-tolerance, r.u[r.plen-1]+tolerance, 4)) * (((r.dir.z > 0) == inside) + 5);
-    r.len = (r.face >> 1 == 0) * fminf(INF,fmaxf(-INF,dists.x)) + (r.face >> 1 == 1) * fminf(INF,fmaxf(-INF,dists.y)) + (r.face >> 1 == 2) * fminf(INF,fmaxf(-INF,dists.z)) + (r.face == -1) * fminf(dists.x, fminf(dists.y, dists.z));
+    for (int i = 0; i < 3; i++) {
+        const float d = axis_component(r.dir, i), o = axis_component(r.origin, i);
+        const float lo = axis_component(r.l[r.plen-1], i), hi = axis_component(r.u[r.plen-1], i);
+        if (d == 0) {
+            if (o < lo || o > hi) { r.face = -1; return; }   // parallel to this slab and outside it
+            continue;
+        }
+        float t0 = (lo - o) / d, t1 = (hi - o) / d;
+        if (t0 > t1) { const float t = t0; t0 = t1; t1 = t; }
+        if (t0 > enter) { enter = t0; r.face = 2 * i + (d < 0); }
+        exit = fminf(exit, t1);
+    }
+    if (r.face < 0 || enter < 0 || enter > exit) { r.face = -1; return; }
+    r.len = enter;
 }
 
 // Axis cycling. A branch at depth k (k = 0 for the root's split) lays its
@@ -202,6 +206,14 @@ __device__ bool step_out(RayState& r) {
     return true;
 }
 
+__device__ Cuda::vec3 color_wheel(float x) {
+    const float tau = 6.28318530717958647692f;
+    return Cuda::vec3(
+        floorf(sinf((x + 1.0f / 3.0f) * tau) * 128.0f + 128.0f),
+        floorf(sinf((x + 2.0f / 3.0f) * tau) * 128.0f + 128.0f),
+        floorf(sinf(x * tau) * 128.0f + 128.0f));
+}
+
 // Flat shading up to which face was entered
 __device__ float face_shade(int axis) {
     if (axis == 1) return 0.85f;
@@ -310,9 +322,10 @@ __global__ void beaver_tnf_3D_kernel(unsigned int* pixels, const Cuda::ivec2 wh,
     if (!r.hit) return;
 
     // color by the hit machine's halt time, shaded by which face was hit
-    int haltcol = Cuda::rainbow(atan(r.halt_time / 4.0f) / 1.57079632679f);
-    Cuda::vec3 col = hit_shade(r) * Cuda::vec3((haltcol >> 16) & 255, (haltcol >> 8) & 255, haltcol & 255);
+    const float hue = (atanf(0.25f) + 2.0f * (atanf(r.halt_time / 12.0f) - atanf(1.0f / 12.0f))) / 1.57079632679f;
+    Cuda::vec3 col = hit_shade(r) * color_wheel(hue);
 
+    col = Cuda::vec3(fminf(col.x, 255.0f), fminf(col.y, 255.0f), fminf(col.z, 255.0f));
     pixels[pixel_index] = 0xff000000 | ((unsigned int)(floor(col.x)) << 16) | ((unsigned int)(floor(col.y)) << 8) | (unsigned int)(floor(col.z));
 }
 

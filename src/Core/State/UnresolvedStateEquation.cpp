@@ -1,6 +1,7 @@
 #include "UnresolvedStateEquation.h"
 #include <sstream>
 #include <cstdlib>
+#include <cstdio>
 
 UnresolvedStateEquationComponent::UnresolvedStateEquationComponent(const std::string& space_delimited_string) {
     if (space_delimited_string.length() == 0) {
@@ -52,8 +53,11 @@ UnresolvedStateEquationComponent::UnresolvedStateEquationComponent(const std::st
 
 std::string UnresolvedStateEquationComponent::to_string() const {
     switch (type) {
-        case UNRESOLVED_CONSTANT:
-            return std::to_string(content.constant);
+        case UNRESOLVED_CONSTANT: {
+            char buf[32];
+            snprintf(buf, sizeof buf, "%.17g", content.constant);
+            return buf;
+        }
         case UNRESOLVED_OPERATOR:
             return state_operator_to_string(content.op);
         case UNRESOLVED_LOCAL_VARIABLE:

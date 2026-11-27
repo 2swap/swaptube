@@ -25,24 +25,22 @@ static void add_grid_lines(ThreeDimensionScene& ts, const std::vector<std::vecto
 }
 
 void render_video() {
-    // Alternative target
-    /*
-    const std::string x = "0.938773719835";
-    const std::string y = "0.316870220152";
-    const std::string z = "0.991666579364";
-    const std::string q1 = "0.252669356126";
-    const std::string qi = "0.568644342848";
-    const std::string qj = "-0.74655452518";
-    const std::string qk = "-0.235495538714";
-    */
+    struct Target { std::string x, y, z, q1, qi, qj, qk; };
+    const Target alternative = {"0.938773719835", "0.316870220152", "0.991666579364",
+                                "0.252669356126", "0.568644342848", "-0.74655452518", "-0.235495538714"};
+    const Target holes = {"0.46874844990786019", "0.2938005940420319", "0.75381024320993628",
+                          "-0.295876521928", "0.632884003983", "-0.325099928934", "-0.637357793928"};
+    const Target landing = {"0.49860385442080329", "0.55011790095910618", "0.82290701268908195",
+                            "0.513073161894", "-0.485792735077", "-0.505950774775", "-0.494747574623"};
 
-    const std::string x = "0.4999534243474969";
-    const std::string y = "0.31268892288432054";
-    const std::string z = "0.74691659344410122";
-    const std::string q1 = "-0.295876521928";
-    const std::string qi = "0.632884003983";
-    const std::string qj = "-0.325099928934";
-    const std::string qk = "-0.637357793928";
+    const Target& target = holes;
+    const std::string& x = target.x;
+    const std::string& y = target.y;
+    const std::string& z = target.z;
+    const std::string& q1 = target.q1;
+    const std::string& qi = target.qi;
+    const std::string& qj = target.qj;
+    const std::string& qk = target.qk;
 
     CompositeScene cs;
     auto bs = std::make_shared<BeaverTNF3DScene>();
@@ -54,10 +52,16 @@ void render_video() {
         {"target_x", x},
         {"target_y", y},
         {"target_z", z},
-        {"q1", "0"},
-        {"qi", "1"},
-        {"qj", "0"},
-        {"qk", "0"},
+        {"base_q1", "0"},
+        {"base_qi", "1"},
+        {"base_qj", "0"},
+        {"base_qk", "0"},
+        // the camera orientation: base_q* rolled by <roll> radians about the view axis
+        {"roll", "0"},
+        {"q1", "<base_q1> <roll> 2 / cos * <base_qk> <roll> 2 / sin * -"},
+        {"qi", "<base_qi> <roll> 2 / cos * <base_qj> <roll> 2 / sin * +"},
+        {"qj", "<base_qj> <roll> 2 / cos * <base_qi> <roll> 2 / sin * -"},
+        {"qk", "<base_qk> <roll> 2 / cos * <base_q1> <roll> 2 / sin * +"},
         {"camera_distance_exp", ".5"},
         {"camera_distance", "<camera_distance_exp> exp"},
         {"fov", ".5"},
@@ -91,14 +95,14 @@ void render_video() {
     add_grid_lines(*ts, {{0, 1}, {0, 1}, {0, 1}}, {{}, {}, {}}, 0xffffffff, 1);
 
     stage_macroblock(SilenceBlock(4));
-    cs.manager.transition(MICRO, {{"q1", "-.5"}, {"qi", "{t} cos"}, {"qj", "{t} sin"}});
+    cs.manager.transition(MICRO, {{"base_q1", "-.5"}, {"base_qi", "{t} cos"}, {"base_qj", "{t} sin"}});
     cs.render_microblock();
 
     // depth 1 wireframe
     add_grid_lines(*ts, {{0, .5, 1}, {0, .5, 1}, {0, 1. / 3, 2. / 3, 1}}, {{0, 1}, {0, 1}, {0, 1}}, 0xff888888, 1);
 
     stage_macroblock(SilenceBlock(1));
-    cs.manager.transition(MICRO, {{"q1", q1}, {"qi", qi}, {"qj", qj}, {"qk", qk}});
+    cs.manager.transition(MICRO, {{"base_q1", q1}, {"base_qi", qi}, {"base_qj", qj}, {"base_qk", qk}});
     cs.render_microblock();
 
     cs.fade_subscene(MICRO, "ts", 0);
@@ -106,15 +110,8 @@ void render_video() {
     cs.render_microblock();
     cs.remove_subscene("ts");
 
-    stage_macroblock(SilenceBlock(1.4));
-    cs.manager.transition(MICRO, "camera_distance_exp", "-26");
-    cs.render_microblock();
-
-    stage_macroblock(SilenceBlock(1));
-    cs.render_microblock();
-    bs->manager.set({
-        {"max_steps", "300"},
-        {"max_tnf_depth", "30"},
-    });
+    stage_macroblock(SilenceBlock(14));
+    cs.manager.transition(MACRO, "camera_distance_exp", "-26");
+    cs.manager.transition(MICRO, "roll", "6.283185307179586");
     cs.render_microblock();
 }
