@@ -17,9 +17,7 @@ struct ActionPath {
 };
 
 struct RayState {
-    Cuda::vec3 origin = Cuda::vec3(0);
     Cuda::vec3 dir;
-    Cuda::vec3 world_dir;
     float len = 0;
     float thickness = 0;
     int face = -2;
@@ -27,10 +25,6 @@ struct RayState {
     int table[Cuda::TM_CODONS];   // packed transitions of the machine being explored (see TuringMachine.h)
     int max_steps;
     int max_depth;
-    int axis_cycle_start;
-    int warp_level;
-    float warp_t;
-    bool warped = false;
     bool hit = false;    // the ray ended on a halting (solid) cube
     int halt_time = 0;   // steps the hit machine ran before halting
 
@@ -61,7 +55,7 @@ __device__ void raytrace_block(RayState& r, bool inside) {
             const float d = axis_component(r.dir, i);
             if (d == 0) continue;
             const bool pos = d > 0;
-            const float t = (axis_component(pos ? r.u[r.plen-1] : r.l[r.plen-1], i) - axis_component(r.origin, i)) / d;
+            const float t = axis_component(pos ? r.u[r.plen-1] : r.l[r.plen-1], i) / d;
             if (t < best) { best = t; r.face = 2 * i + pos; }
         }
         if (r.face >= 0) r.len = fmaxf(r.len, best); // never step backwards
@@ -71,13 +65,13 @@ __device__ void raytrace_block(RayState& r, bool inside) {
     float enter = -INF, exit = INF;
     r.face = -1;
     for (int i = 0; i < 3; i++) {
-        const float d = axis_component(r.dir, i), o = axis_component(r.origin, i);
+        const float d = axis_component(r.dir, i);
         const float lo = axis_component(r.l[r.plen-1], i), hi = axis_component(r.u[r.plen-1], i);
         if (d == 0) {
-            if (o < lo || o > hi) { r.face = -1; return; }   // parallel to this slab and outside it
+            if (lo > 0 || hi < 0) { r.face = -1; return; }   // parallel to this slab and outside it
             continue;
         }
-        float t0 = (lo - o) / d, t1 = (hi - o) / d;
+        float t0 = lo / d, t1 = hi / d;
         if (t0 > t1) { const float t = t0; t0 = t1; t1 = t; }
         if (t0 > enter) { enter = t0; r.face = 2 * i + (d < 0); }
         exit = fminf(exit, t1);
@@ -88,10 +82,9 @@ __device__ void raytrace_block(RayState& r, bool inside) {
 
 // Axis cycling. A branch at depth k (k = 0 for the root's split) lays its
 // children out with the write symbol on axis rot, the move on axis (rot+1)%3
-// and the next state on axis (rot+2)%3, where rot is 0 above depth
-// axis_cycle_start and cycles 0, 1, 2, ... from there down.
-__device__ int axis_rotation(int depth, int axis_cycle_start) {
-    return depth < axis_cycle_start ? 0 : (depth - axis_cycle_start) % 3;
+// and the next state on axis (rot+2)%3, where rot = k % 3.
+__device__ int axis_rotation(int depth) {
+    return depth % 3;
 }
 
 // The vector with w on axis rot, m on axis (rot+1)%3 and st on axis (rot+2)%3.
@@ -105,10 +98,10 @@ __device__ void get_child_block(RayState& r) {
     // children are laid out as (next state, write symbol, move) along the axes
     // given by this depth's rotation. The state axis has S+1 slots, ordered as
     // in tnf_slot_to_state.
-    const int rot = axis_rotation(r.plen - 1, r.axis_cycle_start);
+    const int rot = axis_rotation(r.plen - 1);
     const int S = r.states[r.plen - 1];
     Cuda::vec3 child_size = (r.u[r.plen] - r.l[r.plen]) / place(rot, S + 1, 2, 2);
-    Cuda::vec3 fc = (r.origin + r.len * r.dir - r.l[r.plen]) / child_size;
+    Cuda::vec3 fc = (r.len * r.dir - r.l[r.plen]) / child_size;
     const int write_symbol = min(1, max(0, (int)floorf(axis_component(fc, rot))));
     const int move_right = min(1, max(0, (int)floorf(axis_component(fc, (rot + 1) % 3))));
     const int slot = min(S, max(0, (int)floorf(axis_component(fc, (rot + 2) % 3))));
@@ -118,49 +111,6 @@ __device__ void get_child_block(RayState& r) {
     r.states[r.plen] = S + (slot == S);
 }
 
-
-__device__ Cuda::vec3 warp_inverse(const Cuda::vec3& q, float t) {
-    const float a = 1 - t, b = t;
-    const Cuda::vec3 pq(q.y, q.z, q.x);
-    const Cuda::vec3 ppq(q.z, q.x, q.y);
-    return (a * a * q - a * b * pq + b * b * ppq) / (a * a * a + b * b * b);
-}
-
-// write the ray in the pre-image space of the warped cube r.l/u[warp_level].
-__device__ void set_warp_frame(RayState& r) {
-    const Cuda::vec3 l = r.l[r.warp_level];
-    const Cuda::vec3 sz = r.u[r.warp_level] - l;
-    r.origin = l + sz * warp_inverse(-l / sz, r.warp_t);
-    r.dir = sz * warp_inverse(r.world_dir / sz, r.warp_t);
-    r.warped = true;
-}
-
-__device__ void clear_warp_frame(RayState& r) {
-    r.origin = Cuda::vec3(0);
-    r.dir = r.world_dir;
-    r.warped = false;
-}
-
-// the ray is in a warped cube, switch to its pre-image space
-__device__ bool enter_warp(RayState& r) {
-    set_warp_frame(r);
-    const int W = r.warp_level;
-    const Cuda::vec3 t0 = (r.l[W] - r.origin) / r.dir;
-    const Cuda::vec3 t1 = (r.u[W] - r.origin) / r.dir;
-    const Cuda::vec3 tn(fminf(t0.x, t1.x), fminf(t0.y, t1.y), fminf(t0.z, t1.z));
-    const float enter = fmaxf(tn.x, fmaxf(tn.y, tn.z));
-    const float exit = fminf(fmaxf(t0.x, t1.x), fminf(fmaxf(t0.y, t1.y), fmaxf(t0.z, t1.z)));
-    if (!(exit >= fmaxf(enter, r.len))) {
-        clear_warp_frame(r);
-        return false;
-    }
-    if (enter > r.len) {
-        r.len = enter;
-        const int axis = enter == tn.x ? 0 : (enter == tn.y ? 1 : 2);
-        r.face = 2 * axis + (axis_component(r.dir, axis) <= 0);
-    }
-    return true;
-}
 
 // Leave the current cube through its exit face into the neighbouring cube,
 // climbing up the tree while that neighbour lies outside the parent.
@@ -178,7 +128,7 @@ __device__ bool step_out(RayState& r) {
         const int tr = r.table[a];
         const int slot = Cuda::tnf_state_to_slot(Cuda::tm_next_state(tr), S);
         // which of (write, move, state) the crossed face's axis carries at this depth
-        const int role = ((r.face >> 1) - axis_rotation(r.plen - 1, r.axis_cycle_start) + 3) % 3;
+        const int role = ((r.face >> 1) - axis_rotation(r.plen - 1) + 3) % 3;
         const int sgn = (r.face & 1) ? 1 : -1;
         const int ws = Cuda::tm_write_symbol(tr) + (role == 0) * sgn;
         const int lr = Cuda::tm_move_right(tr) + (role == 1) * sgn;
@@ -187,13 +137,6 @@ __device__ bool step_out(RayState& r) {
         if (out) {
             // no sibling that way: undo this level's choice and keep climbing
             r.table[a] = Cuda::TM_UNDEFINED;
-            if (r.warped && r.plen - 1 == r.warp_level) {
-                // left the warped cube's content: back to world space, and
-                // through the gap to the warped cube's own exit face
-                clear_warp_frame(r);
-                raytrace_block(r, true);
-                if (r.face < 0) return false;
-            }
         } else {
             r.table[a] = Cuda::tm_pack(Cuda::tnf_slot_to_state(new_slot, S), ws, lr);
             r.states[r.plen] = S + (new_slot == S);
@@ -221,20 +164,6 @@ __device__ float face_shade(int axis) {
     return 1.0f; // Camera in cube
 }
 
-// Shade of the face r.face. In a warped cube's content that face is tilted in
-// world space: shade by its world normal, A^-T e (A = the warp's linear part
-// in world units), blending face_shade over the normal's components.
-__device__ float hit_shade(const RayState& r) {
-    if (!r.warped || r.face < 0) return face_shade(r.face >> 1);
-    const int axis = r.face >> 1;
-    const Cuda::vec3 sz = r.u[r.warp_level] - r.l[r.warp_level];
-    const Cuda::vec3 e(axis == 0, axis == 1, axis == 2);
-    const float a = 1 - r.warp_t, b = r.warp_t;
-    const Cuda::vec3 q = e * sz;
-    const Cuda::vec3 n = normalize((a * a * q - a * b * Cuda::vec3(q.z, q.x, q.y) + b * b * Cuda::vec3(q.y, q.z, q.x)) / sz);
-    return n.x * n.x * face_shade(0) + n.y * n.y * face_shade(1) + n.z * n.z * face_shade(2);
-}
-
 // One step of the traversal, in the cube at the end of the current path.
 // Returns true to keep going, false once the ray has hit a halting cube
 // (r.hit) or left the fractal.
@@ -243,10 +172,6 @@ __device__ bool mainloop(RayState& r) {
     const bool cut_off = r.plen >= r.max_depth || (cubsize.x + cubsize.y + cubsize.z) < 0.03 * r.thickness * r.len;
     int steps;
     const int result = Cuda::tm_run(r.table, r.max_steps, steps);
-    if (!cut_off && (result >= 0 || result == Cuda::TM_HALTED) && !r.warped && r.plen - 1 == r.warp_level) {
-        // a warped cube: its content only fills part of it
-        if (!enter_warp(r)) return step_out(r);
-    }
     if (!cut_off && result >= 0) {
         // undefined transition: branch on it, descending into the child the ray is in
         r.action[r.plen - 1] = result;
@@ -268,7 +193,7 @@ __device__ bool mainloop(RayState& r) {
 }
 
 
-__global__ void beaver_tnf_3D_kernel(unsigned int* pixels, const Cuda::ivec2 wh, Cuda::vec2 center, Cuda::quat camera, float fov, Cuda::vec3 lower, Cuda::vec3 upper, ActionPath path, int pathlen, Cuda::TuringMachine tm, int max_steps, int max_depth, int axis_cycle_start, int warp_level, float warp_t) {
+__global__ void beaver_tnf_3D_kernel(unsigned int* pixels, const Cuda::ivec2 wh, Cuda::vec2 center, Cuda::quat camera, float fov, Cuda::vec3 lower, Cuda::vec3 upper, ActionPath path, int pathlen, Cuda::TuringMachine tm, int max_steps, int max_depth) {
     const int* action = path.a;
     int idx = blockIdx.x * blockDim.x + threadIdx.x;
     int idy = blockIdx.y * blockDim.y + threadIdx.y;
@@ -285,10 +210,6 @@ __global__ void beaver_tnf_3D_kernel(unsigned int* pixels, const Cuda::ivec2 wh,
     r.thickness = 20 * fov / (wh.x + wh.y);
     r.max_steps = max_steps;
     r.max_depth = min(MAX_TNF_DEPTH - 1, max_depth);
-    r.axis_cycle_start = axis_cycle_start;
-    r.warp_level = warp_level;
-    r.warp_t = warp_t;
-    r.world_dir = r.dir;
 
     for (int i=0; i<Cuda::TM_CODONS; i++) r.table[i] = Cuda::TM_UNDEFINED;
     r.plen = pathlen + 1;
@@ -303,16 +224,12 @@ __global__ void beaver_tnf_3D_kernel(unsigned int* pixels, const Cuda::ivec2 wh,
     for (int i=r.plen-2; i>=0; i--) {
         const int tr = tm.table[action[i]];
         const int slot = Cuda::tnf_state_to_slot(Cuda::tm_next_state(tr), r.states[i]);
-        const int rot = axis_rotation(i, axis_cycle_start);
+        const int rot = axis_rotation(i);
         r.l[i] = r.l[i+1] - (r.u[i+1] - r.l[i+1]) * place(rot, slot, Cuda::tm_write_symbol(tr), Cuda::tm_move_right(tr));
         r.u[i] = r.l[i] + (r.u[i+1] - r.l[i+1]) * place(rot, r.states[i] + 1, 2, 2);
     }
 
-    // a camera inside a warped cube's content starts out in pre-image space
-    // (the context cube's bounds are given there)
-    if (warp_level >= 0 && r.plen - 1 > warp_level) set_warp_frame(r);
-
-    bool started_inside = in_block(r.origin, lower, upper);
+    bool started_inside = in_block(Cuda::vec3(0), lower, upper);
     if (!started_inside) raytrace_block(r, false);
     if (started_inside || r.face >= 0) {
         while (mainloop(r)) {}
@@ -323,7 +240,7 @@ __global__ void beaver_tnf_3D_kernel(unsigned int* pixels, const Cuda::ivec2 wh,
 
     // color by the hit machine's halt time, shaded by which face was hit
     const float hue = (atanf(0.25f) + 2.0f * (atanf(r.halt_time / 12.0f) - atanf(1.0f / 12.0f))) / 1.57079632679f;
-    Cuda::vec3 col = hit_shade(r) * color_wheel(hue);
+    Cuda::vec3 col = face_shade(r.face >> 1) * color_wheel(hue);
 
     col = Cuda::vec3(fminf(col.x, 255.0f), fminf(col.y, 255.0f), fminf(col.z, 255.0f));
     pixels[pixel_index] = 0xff000000 | ((unsigned int)(floor(col.x)) << 16) | ((unsigned int)(floor(col.y)) << 8) | (unsigned int)(floor(col.z));
@@ -334,7 +251,7 @@ extern "C" void beaver_TNF_3D_cuda(
     Cuda::quat camera, float fov,
     Cuda::vec3 lower, Cuda::vec3 upper,
     const int* action, int pathlen, Cuda::TuringMachine tm,
-    int max_steps, int max_depth, int axis_cycle_start, int warp_level, float warp_t
+    int max_steps, int max_depth
 ) {
     if (pathlen > MAX_TNF_DEPTH - 2) {
         throw runtime_error("beaver_TNF_3D_cuda: context path of length " + to_string(pathlen) + " exceeds MAX_TNF_DEPTH - 2");
@@ -345,5 +262,5 @@ extern "C" void beaver_TNF_3D_cuda(
     dim3 threads(16, 16);
     dim3 block((wh.x + threads.x - 1) / threads.x, (wh.y + threads.y - 1) / threads.y);
 
-    beaver_tnf_3D_kernel<<<block, threads>>>(d_pixels, wh, center, normalize(camera), fov, lower, upper, path, pathlen, tm, max_steps, max_depth, axis_cycle_start, warp_level, warp_t);
+    beaver_tnf_3D_kernel<<<block, threads>>>(d_pixels, wh, center, normalize(camera), fov, lower, upper, path, pathlen, tm, max_steps, max_depth);
 }
