@@ -80,7 +80,7 @@ def smoke(job, out, log):
     binary = os.path.join(out, "swaptube")
     shutil.copy(os.path.join(BUILD_DIR, "swaptube"), binary)
     run_swaptube(binary, out, ["320", "180", str(job["fps"]), str(SAMPLERATE), "smoketest", "1", "0",
-                               "io_out/microblock_counts.txt", "1", "all"], log)
+                               "io_out/microblock_counts.txt", "all"], log)
     with open(os.path.join(out, "microblock_counts.txt")) as f:
         counts = [int(line) for line in f if line.strip()]
     with state_lock:
@@ -94,7 +94,7 @@ def render(job, out, log):
     shutil.copy(os.path.join(snapshot, ".active_project.cpp"), out)
     run_swaptube(os.path.join(snapshot, "swaptube"), out,
                  [str(job["width"]), str(job["height"]), str(job["fps"]), str(SAMPLERATE), "render", "1", "0",
-                  "io_out/microblock_counts.txt", "1", job["range"]], log)
+                  "io_out/microblock_counts.txt", job["range"]], log)
 
 
 def worker():

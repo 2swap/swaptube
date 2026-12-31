@@ -1,4 +1,4 @@
-#include "GpuVideoWriter.h"
+#include "VideoWriter.h"
 #include "../Core/State/GlobalState.h"
 
 #include <iostream>
@@ -41,7 +41,7 @@ extern "C" void preprocess_argb_to_p010(
 );
 extern "C" void cuda_copy_pixels_to_host(uint32_t* h_pixels, int size, uint32_t* d_pixels);
 
-bool GpuVideoWriter::encode_and_write_frame(AVFrame* frame){
+bool VideoWriter::encode_and_write_frame(AVFrame* frame){
     int ret = avcodec_send_frame(videoCodecContext, frame);
     //if (ret == AVERROR_EOF) return false;
     if (ret < 0) {
@@ -69,7 +69,7 @@ bool GpuVideoWriter::encode_and_write_frame(AVFrame* frame){
     return true;
 }
 
-GpuVideoWriter::GpuVideoWriter(AVFormatContext *fc_, const string& video_path, int video_width_pixels, int video_height_pixels, int video_framerate_fps) : fc(fc_) {
+VideoWriter::VideoWriter(AVFormatContext *fc_, const string& video_path, int video_width_pixels, int video_height_pixels, int video_framerate_fps) : fc(fc_) {
     #ifdef USE_AMD
     setenv("AMD_DEBUG", "notiling", 1);
     #endif
@@ -145,7 +145,7 @@ GpuVideoWriter::GpuVideoWriter(AVFormatContext *fc_, const string& video_path, i
         cout << "Failed to open video codec " << CODEC_NAME << ": " << errbuf << endl;
         av_buffer_unref(&hw_device_ctx);
         if (ret2 == AVERROR(ENOSYS))
-            throw runtime_error("This GPU has no hardware video encoder for " CODEC_NAME ". Re-run go.sh with -e to encode on the CPU instead.");
+            throw runtime_error("This GPU has no hardware video encoder for " CODEC_NAME ".");
         throw runtime_error("Failed avcodec_open2!");
     }
     av_dict_free(&opt);
@@ -172,7 +172,7 @@ GpuVideoWriter::GpuVideoWriter(AVFormatContext *fc_, const string& video_path, i
     av_buffer_unref(&hw_device_ctx);
 }
 
-void GpuVideoWriter::add_frame(uint32_t* device_pixels) {
+void VideoWriter::add_frame(uint32_t* device_pixels) {
     AVFrame* gpu_frame = av_frame_alloc();
     if (!gpu_frame) {
         throw runtime_error("Failed to allocate frame!");
@@ -251,8 +251,8 @@ void GpuVideoWriter::add_frame(uint32_t* device_pixels) {
     av_frame_free(&gpu_frame);
 }
 
-GpuVideoWriter::~GpuVideoWriter() {
-    cout << "Cleaning up GpuVideoWriter..." << endl;
+VideoWriter::~VideoWriter() {
+    cout << "Cleaning up VideoWriter..." << endl;
 
     while(encode_and_write_frame(NULL));
 
